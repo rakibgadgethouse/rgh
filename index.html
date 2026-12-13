@@ -1,0 +1,2646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rakib Gadget House (RGH) Storefront</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Hind+Siliguri:wght@400;500;600;700&family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: 'Inter', 'Hind Siliguri', sans-serif;
+      background-color: #FFF8F1;
+      color: #1F1D1A;
+      overflow-x: hidden;
+    }
+    .brand-display-title {
+      font-family: 'Outfit', 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-style: italic;
+      letter-spacing: 0.02em;
+      line-height: 1.12;
+    }
+    .brand-part-primary {
+      color: #18181B;
+    }
+    .brand-part-accent {
+      color: #EA580C;
+    }
+    .cover-gradient {
+      background: linear-gradient(125deg, #FFEDD5 0%, #FED7AA 55%, #F59E0B 100%);
+    }
+    .sticker-sector-box {
+      width: 8.5rem;
+      aspect-ratio: 5 / 8;
+      margin-inline: auto;
+    }
+    .laptop-sector-box {
+      width: 13.75rem;
+      aspect-ratio: 17 / 12.5;
+      margin-inline: auto;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#FFF8F1] text-[#1F1D1A]">
+  <div class="mx-auto max-w-2xl space-y-4 px-3 py-4 sm:px-5 sm:py-6">
+    <!-- Top Bar Card -->
+    <header class="rounded-3xl border border-[#F59E0B]/50 bg-[#FFFDF9] p-3 shadow-xs">
+      <div class="flex flex-wrap items-center gap-2">
+        <a
+          href="#top"
+          class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F59E0B] text-xs font-black tracking-wide text-[#1E1B18] shadow-xs"
+        >
+          RGH
+        </a>
+
+        <div class="relative flex min-w-0 flex-1 items-center">
+          <input
+            id="topSearchInput"
+            type="text"
+            placeholder="Search sticker..."
+            aria-label="Search sticker"
+            class="w-full rounded-xl border border-[#FDBA74] bg-white py-2 pl-3.5 pr-8 text-xs font-medium text-[#1F1D1A] placeholder-[#9A8F82] focus:border-[#F59E0B] focus:outline-none sm:text-sm"
+          />
+          <button
+            id="clearTopSearchBtn"
+            type="button"
+            title="Clear search"
+            aria-label="Clear search"
+            class="hidden absolute right-2 flex h-5 w-5 items-center justify-center rounded-full bg-[#FFEDD5] text-xs font-bold text-[#EA580C] hover:bg-[#F59E0B] hover:text-[#1E1B18]"
+          >
+            ✕
+          </button>
+        </div>
+
+        <button
+          id="langToggleBtn"
+          type="button"
+          class="rounded-xl border border-[#F59E0B] bg-[#FFEDD5] px-3 py-2 text-xs font-extrabold text-black transition hover:bg-[#F59E0B] hover:text-black"
+        >
+          বাংলা / EN
+        </button>
+
+        <button
+          id="adminToggleBtn"
+          type="button"
+          class="rounded-xl border border-[#F59E0B] bg-[#F59E0B] px-3 py-2 text-xs font-extrabold text-[#1E1B18] transition hover:bg-[#FFEDD5] hover:text-[#EA580C]"
+        >
+          Admin Mode
+        </button>
+      </div>
+    </header>
+
+    <!-- Cover & Profile Card -->
+    <section id="top" class="overflow-hidden rounded-3xl border border-[#F59E0B]/60 bg-[#FFFDF9] shadow-xs">
+      <div class="relative z-0 aspect-[16/9] w-full cover-gradient">
+        <img id="coverImagePreview" alt="Cover Banner" class="hidden h-full w-full object-fill" />
+        <button
+          id="coverCardUploadBtn"
+          type="button"
+          class="hidden absolute right-3 top-3 z-20 cursor-pointer rounded-xl border border-[#F59E0B] bg-[#FFFDF9]/95 px-3 py-1.5 text-xs font-extrabold text-[#1E1B18] shadow-sm transition hover:bg-[#F59E0B]"
+        >
+          ↑ Upload Cover Photo
+        </button>
+        <input id="coverFileInput" type="file" accept="image/*" class="sr-only" />
+      </div>
+
+      <div class="relative z-10 px-4 pb-5 sm:px-6">
+        <div class="-mt-11 flex items-end gap-2.5">
+          <div
+            id="profileBadgeBox"
+            title="Upload Logo"
+            class="flex h-24 w-24 shrink-0 cursor-pointer flex-col items-center justify-center overflow-hidden rounded-2xl border-2 border-[#F59E0B] bg-[#FFEDD5] p-0 text-center shadow-sm"
+          >
+            <img id="profileBadgeImg" alt="RGH Logo" class="hidden h-full w-full object-cover" />
+            <div id="profileBadgeDefault">
+              <div class="text-base font-black leading-none text-[#EA580C]">RGH</div>
+              <div class="mt-1 text-[10px] font-extrabold leading-tight tracking-wide text-[#1E1B18]">
+                GADGET<br />HOUSE
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h1 class="brand-display-title mt-3.5 text-2xl font-black uppercase tracking-wider sm:text-3xl">
+          <span class="brand-part-primary">RAKIB</span>
+          <span class="brand-part-accent">GADGET HOUSE</span>
+        </h1>
+      </div>
+    </section>
+
+    <!-- Hero Showroom Card -->
+    <section class="rounded-3xl border-l-4 border-l-[#F59E0B] border-t border-r border-b border-[#F59E0B]/50 bg-[#FFFDF9] p-5 shadow-xs sm:p-6">
+      <span
+        id="heroPillText"
+        class="inline-block rounded-full bg-[#FFEDD5] px-3.5 py-1 text-[11px] font-extrabold tracking-wide text-[#1E1B18]"
+      >
+        RAKIB GADGET HOUSE • Thakurgaon Showroom
+      </span>
+
+      <h2 id="heroHeadlineText" class="mt-3 text-xl font-black leading-snug text-[#1F1D1A] sm:text-2xl">
+        Give Your Device a Fresh &amp; Premium Look!
+      </h2>
+
+      <p id="heroBodyText" class="mt-2.5 text-sm leading-relaxed text-[#4A443C]">
+        3D, high-quality &amp; custom stickers, texture skins, laptop skins, custom prints &amp; original mobile accessories for all phone models—order online now or visit our showroom in Thakurgaon.
+      </p>
+    </section>
+
+    <!-- Admin Panel (Hidden by Default) -->
+    <section id="adminPanel" class="hidden rounded-3xl border border-[#E5C69E] bg-[#FAF8F5] p-5 shadow-xs space-y-4">
+      <div>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 id="adminHeadingText" class="text-sm font-black text-[#9A3412]">Admin Mode — Add New Product</h2>
+          <div class="flex items-center gap-2">
+            <button
+              id="adminLogoutBtn"
+              type="button"
+              class="rounded-xl border border-[#E5D6C3] bg-white px-3 py-1.5 text-xs font-bold text-[#3B332B] hover:bg-[#FFF3E2]"
+            >
+              Lock Admin
+            </button>
+            <button
+              id="resetCatalogBtn"
+              type="button"
+              class="rounded-xl border border-[#E5D6C3] bg-white px-3 py-1.5 text-xs font-bold text-[#3B332B] hover:bg-[#FFF3E2]"
+            >
+              Reset Default Items
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+          <input
+            id="newItemTitle"
+            type="text"
+            placeholder="Item title..."
+            class="rounded-xl border border-[#F59E0B]/70 bg-white px-3.5 py-2 text-xs font-medium text-[#1E1B18] placeholder-[#9A8F82] focus:border-[#F59E0B] focus:outline-none sm:text-sm"
+          />
+          <select
+            id="newItemCategory"
+            class="rounded-xl border border-[#F59E0B]/70 bg-white px-3.5 py-2 text-xs font-bold text-[#1E1B18] focus:border-[#F59E0B] focus:outline-none sm:text-sm"
+          ></select>
+          <input
+            id="newItemDesc"
+            type="text"
+            placeholder="Short description..."
+            class="sm:col-span-2 rounded-xl border border-[#F59E0B]/70 bg-white px-3.5 py-2 text-xs font-medium text-[#1E1B18] placeholder-[#9A8F82] focus:border-[#F59E0B] focus:outline-none sm:text-sm"
+          />
+          <input
+            id="newItemPrice"
+            type="number"
+            placeholder="Price (৳)"
+            class="rounded-xl border border-[#F59E0B]/70 bg-white px-3.5 py-2 text-xs font-medium text-[#1E1B18] placeholder-[#9A8F82] focus:border-[#F59E0B] focus:outline-none sm:text-sm"
+          />
+          <select
+            id="newItemStock"
+            class="rounded-xl border border-[#F59E0B]/70 bg-white px-3.5 py-2 text-xs font-bold text-[#1E1B18] focus:border-[#F59E0B] focus:outline-none sm:text-sm"
+          >
+            <option id="optNewStockIn" value="Stock In">Stock In</option>
+            <option id="optNewStockOut" value="Stock Out">Stock Out</option>
+          </select>
+          <input
+            id="newItemImageUrl"
+            type="text"
+            placeholder="Or Image URL..."
+            class="sm:col-span-2 rounded-xl border border-[#F59E0B]/70 bg-white px-3.5 py-2 text-xs font-medium text-[#1E1B18] placeholder-[#9A8F82] focus:border-[#F59E0B] focus:outline-none sm:text-sm"
+          />
+        </div>
+
+        <!-- Direct Image File Upload for New Product (Multiple Images Supported) -->
+        <div class="mt-2.5 flex flex-wrap items-center gap-2 rounded-2xl border border-[#F59E0B]/50 bg-white p-2.5">
+          <button
+            id="uploadNewItemFileBtn"
+            type="button"
+            class="rounded-xl border border-[#F59E0B] bg-[#FFEDD5] px-3 py-1.5 text-xs font-extrabold text-black transition hover:bg-[#F59E0B] hover:text-black"
+          >
+            ↑ Upload Product Image(s)
+          </button>
+          <button
+            id="clearNewItemFileBtn"
+            type="button"
+            class="hidden rounded-xl border border-[#F59E0B]/70 bg-[#FFF8F1] px-2.5 py-1.5 text-xs font-bold text-[#9A3412] hover:bg-[#FFEDD5]"
+          >
+            Clear Images
+          </button>
+          <span id="newItemFileName" class="truncate text-xs font-medium text-[#5E554B]">No image file chosen</span>
+          <input id="newItemImageFile" type="file" accept="image/*" multiple class="hidden" />
+          <div id="newItemPreviewStrip" class="flex w-full flex-wrap gap-2 pt-1"></div>
+        </div>
+
+        <div class="mt-3 flex flex-wrap items-center gap-2.5">
+          <button
+            id="addItemBtn"
+            type="button"
+            class="rounded-xl bg-[#F59E0B] px-4 py-2 text-xs font-black text-[#1E1B18] transition hover:bg-[#FFEDD5] hover:text-[#EA580C]"
+          >
+            + Add Item
+          </button>
+          <span id="adminMsg" class="text-xs font-bold text-[#EA580C]"></span>
+        </div>
+
+        <!-- Demo 1 & Demo 2 Image Upload Controls -->
+        <div class="mt-4 rounded-2xl border border-[#F59E0B]/50 bg-[#FFFDF9] p-3.5">
+          <p id="adminDemoHeading" class="text-xs font-black text-[#1E1B18]">Demo 1 &amp; Demo 2 Custom Images (Admin Only)</p>
+          <div class="mt-2.5 grid grid-cols-1 gap-2 sm:grid-cols-2">
+            <div class="flex flex-wrap items-center gap-1.5 rounded-xl border border-[#F59E0B]/40 bg-[#FFF8F1] p-2">
+              <button
+                id="uploadDemo1Btn"
+                type="button"
+                class="rounded-lg border border-[#F59E0B] bg-[#FFEDD5] px-2.5 py-1.5 text-xs font-extrabold text-black transition hover:bg-[#F59E0B]"
+              >
+                ↑ Demo 1 Image
+              </button>
+              <button
+                id="resetDemo1Btn"
+                type="button"
+                class="rounded-lg border border-[#F59E0B]/60 bg-white px-2.5 py-1.5 text-xs font-bold text-[#3B332B] hover:bg-[#FFEDD5]"
+              >
+                Reset 1
+              </button>
+              <input id="demo1FileInput" type="file" accept="image/*" class="hidden" />
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1.5 rounded-xl border border-[#F59E0B]/40 bg-[#FFF8F1] p-2">
+              <button
+                id="uploadDemo2Btn"
+                type="button"
+                class="rounded-lg border border-[#F59E0B] bg-[#FFEDD5] px-2.5 py-1.5 text-xs font-extrabold text-black transition hover:bg-[#F59E0B]"
+              >
+                ↑ Demo 2 Image
+              </button>
+              <button
+                id="resetDemo2Btn"
+                type="button"
+                class="rounded-lg border border-[#F59E0B]/60 bg-white px-2.5 py-1.5 text-xs font-bold text-[#3B332B] hover:bg-[#FFEDD5]"
+              >
+                Reset 2
+              </button>
+              <input id="demo2FileInput" type="file" accept="image/*" class="hidden" />
+            </div>
+          </div>
+          <p id="demoUploadStatusMsg" class="mt-2 text-xs font-bold text-[#EA580C]"></p>
+        </div>
+
+        <!-- Editable Customize Sticker Print, Demo Notes & Bangla QR Details (Admin Only) -->
+        <div class="mt-4 rounded-2xl border border-[#F59E0B]/50 bg-[#FFFDF9] p-3.5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <p id="adminCustomEditorHeading" class="text-xs font-black text-[#1E1B18]">
+              Edit Customize Sticker Print, Demo Labels &amp; Bangla QR Details (Admin Only)
+            </p>
+            <button
+              id="resetCustomTextsBtn"
+              type="button"
+              class="rounded-lg border border-[#F59E0B]/70 bg-white px-2.5 py-1 text-[11px] font-bold text-[#9A3412] hover:bg-[#FFEDD5]"
+            >
+              Reset Section Texts
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+            <div>
+              <label for="editCustomHeadingInput" class="mb-1 block text-[11px] font-extrabold text-[#4A443C]">
+                Customize Sticker Heading
+              </label>
+              <input
+                id="editCustomHeadingInput"
+                type="text"
+                class="w-full rounded-xl border border-[#F59E0B]/70 bg-white px-3 py-1.5 text-xs font-medium text-[#1E1B18]"
+              />
+            </div>
+
+            <div>
+              <label for="editDocRuleTextInput" class="mb-1 block text-[11px] font-extrabold text-[#4A443C]">
+                Mandatory Document Checkbox Text
+              </label>
+              <input
+                id="editDocRuleTextInput"
+                type="text"
+                class="w-full rounded-xl border border-[#F59E0B]/70 bg-white px-3 py-1.5 text-xs font-medium text-[#1E1B18]"
+              />
+            </div>
+
+            <div>
+              <label for="editDemo1TitleInput" class="mb-1 block text-[11px] font-extrabold text-[#4A443C]">
+                Demo 1 Top Label
+              </label>
+              <input
+                id="editDemo1TitleInput"
+                type="text"
+                class="w-full rounded-xl border border-[#F59E0B]/70 bg-white px-3 py-1.5 text-xs font-medium text-[#1E1B18]"
+              />
+            </div>
+
+            <div>
+              <label for="editDemo1NoteInput" class="mb-1 block text-[11px] font-extrabold text-[#4A443C]">
+                Demo 1 Sub Note
+              </label>
+              <input
+                id="editDemo1NoteInput"
+                type="text"
+                class="w-full rounded-xl border border-[#F59E0B]/70 bg-white px-3 py-1.5 text-xs font-medium text-[#1E1B18]"
+              />
+            </div>
+
+            <div>
+              <label for="editDemo2TitleInput" class="mb-1 block text-[11px] font-extrabold text-[#4A443C]">
+                Demo 2 Top Label
+              </label>
+              <input
+                id="editDemo2TitleInput"
+                type="text"
+                class="w-full rounded-xl border border-[#F59E0B]/70 bg-white px-3 py-1.5 text-xs font-medium text-[#1E1B18]"
+              />
+            </div>
+
+            <div>
+              <label for="editDemo2NoteInput" class="mb-1 block text-[11px] font-extrabold text-[#4A443C]">
+                Demo 2 Sub Note
+              </label>
+              <input
+                id="editDemo2NoteInput"
+                type="text"
+                class="w-full rounded-xl border border-[#F59E0B]/70 bg-white px-3 py-1.5 text-xs font-medium text-[#1E1B18]"
+              />
+            </div>
+
+            <div class="sm:col-span-2">
+              <label for="editDemoRuleNoteInput" class="mb-1 block text-[11px] font-extrabold text-[#4A443C]">
+                Demo / Sticker Extra Note
+              </label>
+              <input
+                id="editDemoRuleNoteInput"
+                type="text"
+                class="w-full rounded-xl border border-[#F59E0B]/70 bg-white px-3 py-1.5 text-xs font-medium text-[#1E1B18]"
+              />
+            </div>
+
+            <div>
+              <label for="editQrBankLabelInput" class="mb-1 block text-[11px] font-extrabold text-[#4A443C]">
+                Bangla QR Bank Badge
+              </label>
+              <input
+                id="editQrBankLabelInput"
+                type="text"
+                class="w-full rounded-xl border border-[#F59E0B]/70 bg-white px-3 py-1.5 text-xs font-medium text-[#1E1B18]"
+              />
+            </div>
+
+            <div>
+              <label for="editQrDetailsInput" class="mb-1 block text-[11px] font-extrabold text-[#4A443C]">
+                Bangla QR Bank &amp; Merchant Line
+              </label>
+              <input
+                id="editQrDetailsInput"
+                type="text"
+                class="w-full rounded-xl border border-[#F59E0B]/70 bg-white px-3 py-1.5 text-xs font-medium text-[#1E1B18]"
+              />
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button
+              id="saveCustomTextsBtn"
+              type="button"
+              class="rounded-xl bg-[#F59E0B] px-4 py-1.5 text-xs font-black text-[#1E1B18] transition hover:bg-[#FFEDD5] hover:text-[#EA580C]"
+            >
+              Save Section Edits
+            </button>
+            <span id="customTextsStatusMsg" class="text-xs font-bold text-[#EA580C]"></span>
+          </div>
+        </div>
+
+        <!-- Store Media & QR Upload Controls -->
+        <div id="adminMediaControlsBox" class="mt-4 rounded-2xl border border-[#F59E0B]/50 bg-[#FFFDF9] p-3.5">
+          <p id="adminMediaHeading" class="text-xs font-black text-[#1E1B18]">Store Media &amp; QR Uploads (Admin Only)</p>
+          <div class="mt-2.5 flex flex-wrap gap-2">
+            <button
+              id="editCoverBtn"
+              type="button"
+              class="cursor-pointer rounded-xl border border-[#F59E0B] bg-[#FFEDD5] px-3 py-1.5 text-xs font-extrabold text-black transition hover:bg-[#F59E0B] hover:text-black"
+            >
+              ↑ Upload Cover Photo
+            </button>
+            <button
+              id="resetCoverBtn"
+              type="button"
+              class="rounded-xl border border-[#F59E0B] bg-white px-3 py-1.5 text-xs font-extrabold text-black transition hover:bg-[#FFEDD5]"
+            >
+              Reset Cover
+            </button>
+            <button
+              id="editBadgeBtn"
+              type="button"
+              class="rounded-xl border border-[#F59E0B] bg-[#FFEDD5] px-3 py-1.5 text-xs font-extrabold text-black transition hover:bg-[#F59E0B] hover:text-black"
+            >
+              ✎ Upload Logo (Header &amp; Footer)
+            </button>
+            <button
+              id="footerResetLogoBtn"
+              type="button"
+              class="rounded-xl border border-[#F59E0B] bg-white px-3 py-1.5 text-xs font-extrabold text-black transition hover:bg-[#FFEDD5]"
+            >
+              Reset Logo
+            </button>
+            <button
+              id="uploadQrBtn"
+              type="button"
+              class="cursor-pointer rounded-xl border border-[#F59E0B] bg-[#FFEDD5] px-3 py-1.5 text-xs font-extrabold text-black transition hover:bg-[#F59E0B] hover:text-black"
+            >
+              ↑ Upload Bangla QR
+            </button>
+            <button
+              id="resetQrBtn"
+              type="button"
+              class="rounded-xl border border-[#F59E0B] bg-white px-3 py-1.5 text-xs font-extrabold text-black transition hover:bg-[#FFEDD5]"
+            >
+              Reset Default QR
+            </button>
+          </div>
+          <p id="mediaUploadStatusMsg" class="mt-2 text-xs font-bold text-[#15803D]"></p>
+          <p id="qrStatusMsg" class="mt-1 text-xs font-bold text-[#EA580C]"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Admin Login Modal -->
+    <div id="adminLoginModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4">
+      <div class="w-full max-w-sm rounded-3xl border border-[#F59E0B] bg-[#FFFDF9] p-5 shadow-lg">
+        <div class="flex items-center justify-between">
+          <h2 id="adminLoginTitle" class="text-base font-black text-[#1E1B18]">Admin Login</h2>
+          <button
+            id="closeAdminLoginBtn"
+            type="button"
+            class="flex h-7 w-7 items-center justify-center rounded-full bg-[#FFEDD5] text-xs font-black text-[#EA580C] hover:bg-[#F59E0B] hover:text-[#1E1B18]"
+          >
+            ✕
+          </button>
+        </div>
+        <form id="adminLoginForm" class="mt-4 space-y-3">
+          <div>
+            <label id="adminIdLabel" for="adminIdInput" class="mb-1 block text-xs font-extrabold text-[#1E1B18]">Admin ID</label>
+            <input
+              id="adminIdInput"
+              type="email"
+              required
+              autocomplete="username"
+              class="w-full rounded-xl border border-[#F59E0B]/70 bg-white px-3.5 py-2 text-xs font-medium text-[#1E1B18] focus:border-[#F59E0B] focus:outline-none"
+            />
+          </div>
+          <div>
+            <label id="adminPassLabel" for="adminPassInput" class="mb-1 block text-xs font-extrabold text-[#1E1B18]">Password</label>
+            <input
+              id="adminPassInput"
+              type="password"
+              required
+              autocomplete="current-password"
+              class="w-full rounded-xl border border-[#F59E0B]/70 bg-white px-3.5 py-2 text-xs font-medium text-[#1E1B18] focus:border-[#F59E0B] focus:outline-none"
+            />
+          </div>
+          <p id="adminLoginError" class="text-xs font-bold text-[#DC2626]"></p>
+          <button
+            id="adminLoginSubmitBtn"
+            type="submit"
+            class="w-full rounded-xl bg-[#F59E0B] py-2.5 text-xs font-black text-[#1E1B18] transition hover:bg-[#FFEDD5] hover:text-[#EA580C]"
+          >
+            Unlock Admin Panel
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Category Pills, Stock Filter & Catalog -->
+    <section class="space-y-3.5">
+      <div id="categoryPills" class="flex flex-wrap gap-2"></div>
+
+      <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+        <select
+          id="stockFilterSelect"
+          class="rounded-xl border border-[#F59E0B]/70 bg-white px-3.5 py-2.5 text-xs font-bold text-[#1E1B18] focus:border-[#F59E0B] focus:outline-none sm:text-sm"
+        >
+          <option id="optStockAll" value="ALL">All Stock Status</option>
+          <option id="optStockIn" value="Stock In">Stock In</option>
+          <option id="optStockOut" value="Stock Out">Stock Out</option>
+        </select>
+
+        <input
+          id="catalogFilterInput"
+          type="text"
+          placeholder="Filter by item name or category..."
+          class="sm:col-span-2 rounded-xl border border-[#F59E0B]/70 bg-white px-3.5 py-2.5 text-xs font-medium text-[#1E1B18] placeholder-[#9A8F82] focus:border-[#F59E0B] focus:outline-none sm:text-sm"
+        />
+      </div>
+
+      <div id="catalogGrid" class="space-y-3"></div>
+    </section>
+
+    <!-- Customize Sticker Print Section -->
+    <section class="rounded-3xl border border-[#F59E0B]/60 bg-[#FFFDF9] p-5 shadow-xs sm:p-6">
+      <span
+        id="customSubBadge"
+        class="inline-block rounded-full bg-[#FFEDD5] px-3 py-1 text-[11px] font-extrabold tracking-wide text-[#EA580C]"
+      >
+        CUSTOMIZE STICKER PRINT *
+      </span>
+
+      <h2 id="customSubHeading" class="mt-2.5 text-lg font-black text-[#1E1B18] sm:text-xl">
+        Customize Sticker Print <span class="text-[#DC2626]">*</span>
+      </h2>
+
+      <div class="mt-4 rounded-2xl border border-[#F59E0B]/50 bg-[#FFF8F1] p-4">
+        <div class="flex items-center justify-between gap-2">
+          <h3 id="demoRulesTitle" class="text-xs font-black text-[#1E1B18] sm:text-sm">
+            Demo Sample, Size &amp; Mandatory Rules <span class="text-[#DC2626]">*</span>
+          </h3>
+          <span
+            id="viewOnlyBadge"
+            class="rounded-full bg-[#FFEDD5] px-2.5 py-0.5 text-[10px] font-extrabold text-[#EA580C]"
+          >
+            View Only
+          </span>
+        </div>
+
+        <!-- Side-by-Side Demo 1 & Demo 2 Cards -->
+        <div class="mt-3 grid grid-cols-2 gap-2.5 sm:gap-3.5">
+          <div class="rounded-2xl border border-[#F59E0B]/60 bg-white p-3 shadow-2xs sm:p-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-1.5">
+              <p id="demo1LabelTop" class="text-[11px] font-extrabold text-[#4A443C]">Demo 1 (500×500 px)</p>
+              <span id="demo1StatusPill" class="rounded-full bg-[#FEE2E2] px-2 py-0.5 text-[10px] font-extrabold text-[#B91C1C]">✕ Avoid</span>
+            </div>
+            <div class="relative mt-2.5 flex h-28 w-28 mx-auto flex-col items-center justify-center overflow-hidden rounded-2xl border-2 border-dashed border-[#FCA5A5] bg-[#FFF5F5] text-center sm:h-32 sm:w-32">
+              <img id="demo1CustomImg" alt="Demo 1 Sample" class="hidden h-full w-full object-cover" onerror="this.classList.add('hidden')" />
+              <div id="demo1DefaultContent" class="flex flex-col items-center justify-center px-1">
+                <span id="demo1BoxText" class="text-sm font-black text-[#EA580C]">Demo 1</span>
+                <span id="demo1SubNote" class="mt-1 text-[10px] font-bold text-[#991B1B]">Square 1:1</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-[#F59E0B]/60 bg-white p-3 shadow-2xs sm:p-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-1.5">
+              <p id="demo2LabelTop" class="text-[11px] font-extrabold text-[#4A443C]">Demo 2 (9:16 • Required *)</p>
+              <span id="demo2StatusPill" class="rounded-full bg-[#DCFCE7] px-2 py-0.5 text-[10px] font-extrabold text-[#15803D]">✓ Recommended</span>
+            </div>
+            <div class="relative mt-2.5 flex h-28 w-20 mx-auto flex-col items-center justify-center overflow-hidden rounded-2xl border-2 border-[#16A34A] bg-[#F0FDF4] text-center sm:h-32 sm:w-24">
+              <img id="demo2CustomImg" alt="Demo 2 Sample" class="hidden h-full w-full object-cover" onerror="this.classList.add('hidden')" />
+              <div id="demo2DefaultContent" class="flex flex-col items-center justify-center px-1">
+                <span id="demo2BoxText" class="text-sm font-black text-[#1E1B18]">Demo 2</span>
+                <span id="demo2SubNote" class="mt-1 text-[10px] font-bold text-[#166534]">Portrait 9:16</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-3 rounded-xl border-l-4 border-l-[#F59E0B] bg-[#FFEDD5] p-3 text-xs leading-relaxed text-[#2C241E]">
+          <p id="rulesHeading" class="font-black text-[#1E1B18]">Size &amp; Mandatory Rules (*):</p>
+          <ul class="mt-1.5 list-disc space-y-1 pl-4">
+            <li id="ruleItem1">
+              <strong>Size:</strong> Demo 1 (500×500 px) <span class="ml-0.5 inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#DC2626] text-xs font-black leading-none text-white align-middle">✕</span> • Demo 2 (9:16 Required Size / Custom) <span class="ml-0.5 inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#16A34A] text-xs font-black leading-none text-white align-middle">✓</span>
+            </li>
+            <li id="ruleItem2">
+              <strong>Mandatory (*):</strong> You must select a file and send it in WhatsApp chat via Attach (📎) → Document (not Photo/Gallery).
+            </li>
+            <li id="ruleItem3">
+              <strong>Note:</strong> Select the right-sized image, send the text on WhatsApp, and attach the Document.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Form Inputs -->
+      <div class="mt-4 space-y-3.5">
+        <div>
+          <label for="phoneModelInput" class="mb-1 block text-xs font-black text-[#1E1B18]">
+            <span id="phoneModelLabel">Phone Model</span> <span class="text-[#DC2626]">*</span>
+          </label>
+          <input
+            id="phoneModelInput"
+            type="text"
+            placeholder="e.g., iPhone 15, iQOO Neo 9..."
+            class="w-full rounded-xl border border-[#F59E0B]/70 bg-white px-3.5 py-2.5 text-sm text-[#1E1B18] placeholder-[#9A8F82] focus:border-[#F59E0B] focus:outline-none"
+          />
+        </div>
+
+        <div>
+          <label for="designFileInput" class="mb-1 block text-xs font-black text-[#1E1B18]">
+            <span id="designFileLabel">Design / Image File (Document)</span> <span class="text-[#DC2626]">*</span>
+          </label>
+          <div class="flex items-center gap-2.5 rounded-xl border border-[#F59E0B]/70 bg-white px-3 py-2">
+            <button
+              id="chooseDesignFileBtn"
+              type="button"
+              class="rounded-lg border border-[#F59E0B] bg-[#FFEDD5] px-3 py-1.5 text-xs font-bold text-black hover:bg-[#F59E0B] hover:text-black"
+            >
+              Choose File
+            </button>
+            <span id="designFileName" data-no-file="true" class="truncate text-xs font-medium text-[#5E554B]">No file chosen</span>
+            <input id="designFileInput" type="file" accept="image/*,.pdf,.psd,.ai,.png,.jpg,.jpeg,.webp" class="hidden" />
+          </div>
+        </div>
+
+        <label class="flex cursor-pointer items-center gap-2.5 rounded-xl border border-[#F59E0B]/70 bg-white px-3.5 py-3 text-xs font-black text-[#1E1B18] sm:text-sm">
+          <input
+            id="docRuleCheckbox"
+            type="checkbox"
+            class="h-4 w-4 shrink-0 rounded border-[#F59E0B] accent-[#F59E0B]"
+          />
+          <span>
+            <span id="docRuleText">I will send the image in WhatsApp chat as a Document (not Photo/Gallery).</span>
+            <span class="text-[#DC2626]">*</span>
+          </span>
+        </label>
+
+        <button
+          id="sendDesignWhatsappBtn"
+          type="button"
+          class="rounded-xl bg-[#F59E0B] px-5 py-2.5 text-sm font-black text-[#1E1B18] shadow-xs transition hover:bg-[#FFEDD5] hover:text-[#EA580C]"
+        >
+          * Send Design via WhatsApp (Document)
+        </button>
+
+        <p id="submissionStatusMsg" class="text-xs font-bold text-[#EA580C]"></p>
+      </div>
+    </section>
+
+    <!-- Bangla QR & Order Confirmation Section -->
+    <section class="rounded-3xl border border-[#F59E0B]/60 bg-[#FFFDF9] p-5 shadow-xs sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="inline-flex items-center gap-1.5 rounded-xl border border-[#F59E0B] bg-[#111111] px-3.5 py-1.5 shadow-2xs">
+          <span id="qrSubHeaderText" class="text-xs font-black tracking-wide text-white">
+            BANGLA QR • পেমেন্ট অপশন
+          </span>
+          <span aria-hidden="true" class="text-xs font-black text-[#F59E0B]">*</span>
+        </div>
+        <span id="scanToPayBadge" class="rounded-full bg-[#FFEDD5] px-3 py-0.5 text-[11px] font-extrabold text-[#1E1B18]">
+          পেমেন্ট অপশন
+        </span>
+      </div>
+
+      <!-- Mode Switcher: Bangla QR (Scan) vs Payment Option (Pay) -->
+      <div class="mt-3 grid grid-cols-2 gap-2 rounded-2xl border border-[#F59E0B]/50 bg-[#FFF8F1] p-1.5">
+        <button
+          id="tabBanglaQrBtn"
+          type="button"
+          class="rounded-xl bg-[#F59E0B] px-3 py-2 text-xs font-black text-[#1E1B18] shadow-2xs transition"
+        >
+          Bangla QR (Scan)
+        </button>
+        <button
+          id="tabPaymentOptionBtn"
+          type="button"
+          class="rounded-xl border border-[#F59E0B]/60 bg-white px-3 py-2 text-xs font-black text-[#1E1B18] transition hover:bg-[#FFEDD5]"
+        >
+          Payment Option (Pay)
+        </button>
+      </div>
+
+      <!-- Bangla QR View -->
+      <div id="banglaQrView" class="mt-3 flex flex-col items-center rounded-2xl border border-[#F59E0B]/50 bg-[#FFF8F1] p-4 text-center">
+        <p id="qrCardTitle" class="text-sm font-black text-[#1E1B18]">BANGLA QR</p>
+        <p class="mt-0.5 text-[11px] font-bold text-[#6E655B]">
+          <span id="merchantLabelText">MERCHANT</span>: RAKIB GADGET HOUSE (RGH)
+        </p>
+        <p id="nccBankLabelText" class="mt-1 rounded-full bg-[#FFEDD5] px-3 py-0.5 text-[11px] font-extrabold text-[#9A3412]">
+          NCC BANK PLC • BANGLA QR
+        </p>
+
+        <div class="mt-3 flex h-44 w-44 items-center justify-center overflow-hidden rounded-2xl border-2 border-[#F59E0B] bg-white p-2">
+          <img id="uploadedQrImg" alt="Bangla QR Code" class="hidden h-full w-full object-contain" onerror="this.classList.add('hidden')" />
+          <svg id="defaultQrSvg" class="h-36 w-36 text-[#1E1B18]" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+            <rect x="6" y="6" width="28" height="28" rx="4" fill="none" stroke="currentColor" stroke-width="7" />
+            <rect x="15" y="15" width="10" height="10" rx="1.5" />
+            <rect x="66" y="6" width="28" height="28" rx="4" fill="none" stroke="currentColor" stroke-width="7" />
+            <rect x="75" y="15" width="10" height="10" rx="1.5" />
+            <rect x="6" y="66" width="28" height="28" rx="4" fill="none" stroke="currentColor" stroke-width="7" />
+            <rect x="15" y="75" width="10" height="10" rx="1.5" />
+            <rect x="42" y="10" width="8" height="8" />
+            <rect x="42" y="24" width="8" height="8" />
+            <rect x="10" y="42" width="8" height="8" />
+            <rect x="24" y="42" width="8" height="8" />
+            <rect x="42" y="42" width="16" height="16" rx="2" />
+            <rect x="66" y="42" width="10" height="8" />
+            <rect x="82" y="42" width="12" height="8" />
+            <rect x="42" y="66" width="8" height="12" />
+            <rect x="58" y="66" width="10" height="8" />
+            <rect x="74" y="66" width="20" height="8" />
+            <rect x="58" y="80" width="16" height="14" rx="2" />
+            <rect x="82" y="80" width="12" height="14" />
+          </svg>
+        </div>
+
+        <p id="qrBankDetailsText" class="mt-2.5 text-xs font-semibold leading-relaxed text-[#4A443C]">
+          Bank: NCC Bank PLC • Merchant: RAKIB GADGET HOUSE (RGH) • Location: Thakurgaon
+        </p>
+        <div class="mt-3 flex flex-wrap items-center justify-center gap-2">
+          <button
+            id="qrCardUploadBtn"
+            type="button"
+            class="cursor-pointer rounded-xl border border-[#F59E0B] bg-[#FFEDD5] px-3 py-1.5 text-xs font-extrabold text-black transition hover:bg-[#F59E0B] hover:text-black"
+          >
+            ↑ Upload Bangla QR
+          </button>
+          <button
+            id="qrCardResetBtn"
+            type="button"
+            class="rounded-xl border border-[#F59E0B]/70 bg-white px-3 py-1.5 text-xs font-bold text-[#3B332B] transition hover:bg-[#FFEDD5]"
+          >
+            Reset QR
+          </button>
+        </div>
+        <input id="qrFileInput" type="file" accept="image/*" class="sr-only" />
+      </div>
+
+      <!-- Payment Option View -->
+      <div id="paymentOptionView" class="mt-3 hidden rounded-2xl border border-[#F59E0B]/60 bg-[#FFF8F1] p-4 space-y-2.5">
+        <p id="paymentOptionHeading" class="text-xs font-black uppercase tracking-wide text-[#9A3412]">
+          RAKIB GADGET HOUSE — PAYMENT OPTION
+        </p>
+        <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#F59E0B]/50 bg-white px-3.5 py-2.5">
+          <div>
+            <p id="bkashLabelText" class="text-[11px] font-extrabold text-[#6E655B]">bKash Number</p>
+            <p id="bkashNumberText" class="text-sm font-black text-[#1E1B18]">01344151460</p>
+          </div>
+          <button
+            id="copyPaymentNumBtn"
+            type="button"
+            class="rounded-lg border border-[#F59E0B] bg-[#FFEDD5] px-3 py-1.5 text-xs font-extrabold text-black hover:bg-[#F59E0B]"
+          >
+            Copy
+          </button>
+        </div>
+        <p id="paymentInstructionText" class="text-xs leading-relaxed text-[#4A443C]">
+          Send payment to <strong>01344151460</strong> or scan Bangla QR, then enter TrxID below.
+        </p>
+        <p id="copyPaymentStatus" class="text-xs font-bold text-[#15803D]"></p>
+      </div>
+
+      <div class="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+        <select
+          id="paymentMethodSelect"
+          class="rounded-xl border-2 border-[#F59E0B] bg-white px-3.5 py-2.5 text-sm font-extrabold text-[#1E1B18] focus:outline-none"
+        >
+          <option id="optPayQr" value="Bangla QR">Bangla QR</option>
+          <option id="optPayBkash" value="bKash">bKash</option>
+        </select>
+
+        <input
+          id="trxIdInput"
+          type="text"
+          placeholder="TrxID or last 4 digits..."
+          class="rounded-xl border border-[#F59E0B]/70 bg-white px-3.5 py-2.5 text-sm text-[#1E1B18] placeholder-[#9A8F82] focus:border-[#F59E0B] focus:outline-none"
+        />
+      </div>
+
+      <button
+        id="confirmOrderWhatsappBtn"
+        type="button"
+        class="mt-3 rounded-xl bg-[#F59E0B] px-4 py-2.5 text-sm font-extrabold text-[#1E1B18] shadow-xs transition hover:bg-[#FFEDD5] hover:text-[#EA580C]"
+      >
+        Confirm Order on WhatsApp
+      </button>
+    </section>
+
+    <!-- Footer Card (Always in English) -->
+    <footer id="footerSection" lang="en" class="rounded-3xl border border-[#F59E0B]/60 bg-[#FFFDF9] p-5 shadow-xs sm:p-6">
+      <div class="flex items-center gap-3.5">
+        <div
+          id="footerLogoCircle"
+          title="Upload Footer Logo"
+          class="flex h-12 w-12 shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-full border-2 border-[#F59E0B] bg-[#FFEDD5] text-xs font-black text-[#EA580C] shadow-2xs"
+        >
+          <span id="footerLogoText">RGH</span>
+          <img id="footerLogoImg" alt="RGH Circular Logo" class="hidden h-full w-full object-cover" />
+        </div>
+        <input id="footerLogoInput" type="file" accept="image/*" class="hidden" />
+
+        <div>
+          <h2 class="text-base font-black text-[#1E1B18] sm:text-lg">RAKIB GADGET HOUSE (RGH)</h2>
+        </div>
+      </div>
+
+      <p class="mt-3 text-xs leading-relaxed text-[#4A4138] sm:text-sm">
+        RH Plaza, Bangabandhu Road, Thakurgaon (adjacent to Islam Plaza) • Phone/WhatsApp: 01344151460
+      </p>
+      <p class="mt-2 text-xs text-[#7A7167]">
+        © RAKIB GADGET HOUSE (RGH), Thakurgaon. All rights reserved.
+      </p>
+
+      <div class="mt-4 flex flex-wrap gap-2">
+        <a
+          href="https://wa.me/message/XVNBJPIEWQHNL1"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 rounded-xl border border-[#F59E0B] bg-[#FFEDD5] px-3.5 py-2 text-xs font-extrabold text-black transition hover:bg-[#F59E0B] hover:text-black"
+        >
+          <svg class="h-4 w-4 shrink-0 text-black" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.02c-.24.68-1.41 1.3-1.94 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.15-.19-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.27-.29.59-.36.79-.36.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.58.83 2.02.9 2.17.07.15.12.32.02.52-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.15.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.7-.17 1.38z" />
+          </svg>
+          <span>WhatsApp</span>
+        </a>
+
+        <a
+          href="https://www.facebook.com/rakib.gadget.house"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 rounded-xl border border-[#F59E0B] bg-[#FFEDD5] px-3.5 py-2 text-xs font-extrabold text-black transition hover:bg-[#F59E0B] hover:text-black"
+        >
+          <svg class="h-4 w-4 shrink-0 text-black" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M13.5 22v-8.2h2.7l.4-3.2h-3.1V8.6c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H8.4v3.2h2.8V22h2.3z" />
+          </svg>
+          <span>Facebook</span>
+        </a>
+
+        <a
+          href="https://www.instagram.com/rakibgadgethouse/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 rounded-xl border border-[#F59E0B] bg-[#FFEDD5] px-3.5 py-2 text-xs font-extrabold text-black transition hover:bg-[#F59E0B] hover:text-black"
+        >
+          <svg class="h-4 w-4 shrink-0 text-black" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="5" />
+            <circle cx="12" cy="12" r="4" />
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+          </svg>
+          <span>Instagram</span>
+        </a>
+
+        <a
+          href="https://maps.app.goo.gl/q42HBXMetQVp5ogB6?g_st=ac"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 rounded-xl border border-[#F59E0B] bg-[#FFEDD5] px-3.5 py-2 text-xs font-extrabold text-black transition hover:bg-[#F59E0B] hover:text-black"
+        >
+          <svg class="h-4 w-4 shrink-0 text-black" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s7-6.2 7-11.5a7 7 0 1 0-14 0C5 14.8 12 21 12 21z" />
+            <circle cx="12" cy="9.5" r="2.5" />
+          </svg>
+          <span>Google Maps</span>
+        </a>
+
+        <a
+          href="tel:01344151460"
+          class="inline-flex items-center gap-1.5 rounded-xl border border-[#F59E0B] bg-[#FFEDD5] px-3.5 py-2 text-xs font-extrabold text-black transition hover:bg-[#F59E0B] hover:text-black"
+        >
+          <svg class="h-4 w-4 shrink-0 text-black" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z" />
+          </svg>
+          <span>01344151460</span>
+        </a>
+
+        <a
+          href="#top"
+          class="inline-flex items-center rounded-xl border border-[#F59E0B] bg-[#FFEDD5] px-3.5 py-2 text-xs font-extrabold text-black hover:bg-[#F59E0B] hover:text-black"
+        >
+          ↑ Back to Top
+        </a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const KEYS = {
+        ITEMS: "rgh_items_v4",
+        LANG: "rgh_lang_v4",
+        COVER: "rgh_cover_v4",
+        LOGO: "rgh_logo_v4",
+        QR: "rgh_qr_v4",
+        DEMOS: "rgh_demos_v4",
+        CUSTOM_EDITS: "rgh_custom_edits_v4"
+      };
+
+      const ADMIN_CREDENTIALS = {
+        id: "rakibbd795@gmail.com",
+        pass: "Rakib9890@"
+      };
+
+      const CATEGORIES = [
+        "ALL",
+        "Motorcycle",
+        "Anime",
+        "Car",
+        "iPhone",
+        "UV Glass",
+        "Custom Print",
+        "Leather Sticker",
+        "Accessories"
+      ];
+
+      const CAT_LABELS = {
+        en: {
+          ALL: "All",
+          Motorcycle: "Motorcycle",
+          Anime: "Anime",
+          Car: "Car",
+          iPhone: "iPhone",
+          "UV Glass": "UV Glass",
+          "Custom Print": "Custom Print (৳250)",
+          "Leather Sticker": "Leather Sticker",
+          Accessories: "Accessories"
+        },
+        bn: {
+          ALL: "সবগুলো",
+          Motorcycle: "মোটরসাইকেল",
+          Anime: "অ্যানিমে",
+          Car: "কার",
+          iPhone: "আইফোন",
+          "UV Glass": "ইউভি গ্লাস",
+          "Custom Print": "কাস্টম প্রিন্ট (৳২৫০)",
+          "Leather Sticker": "লেদার স্টিকার",
+          Accessories: "এক্সেসরিজ"
+        }
+      };
+
+      const ITEM_TRANSLATIONS = {
+        "1": {
+          en: "Custom Sticker Print",
+          bn: "কাস্টম স্টিকার প্রিন্ট",
+          descEn: "High-resolution custom printed sticker with weatherproof lamination.",
+          descBn: "হাই-রেজোলিউশন কাস্টম প্রিন্টেড স্টিকার, ওয়াটারপ্রুফ ও টেকসই ফিনিশিং।"
+        },
+        "2": {
+          en: "Leather Sticker Collection",
+          bn: "লেদার স্টিকার কালেকশন",
+          descEn: "Premium textured leather back skin for rich grip and clean style.",
+          descBn: "প্রিমিয়াম লেদার টেক্সচার ব্যাক স্কিন—ভালো গ্রিপ ও আকর্ষণীয় লুকের জন্য।"
+        },
+        "3": {
+          en: "UV Curved Glass Protector",
+          bn: "ইউভি কার্ভড গ্লাস প্রোটেক্টর",
+          descEn: "Edge-to-edge UV tempered glass for curved and flagship displays.",
+          descBn: "কার্ভড ও ফ্ল্যাগশিপ ডিসপ্লের জন্য এজ-টু-এজ ইউভি টেম্পার্ড গ্লাস।"
+        },
+        "4": {
+          en: "Motorcycle Tank & Fairing Decal",
+          bn: "মোটরসাইকেল ট্যাংক ও ফেয়ারিং ডিক্যাল",
+          descEn: "Durable bike tank, visor & fairing decals resistant to sun and rain.",
+          descBn: "রোদ ও বৃষ্টিতে টিকে থাকার মতো বাইক ট্যাংক, ভিসর ও ফেয়ারিং ডিক্যাল।"
+        },
+        "5": {
+          en: "Anime Back Sticker Set",
+          bn: "অ্যানিমে ব্যাক স্টিকার সেট",
+          descEn: "Vibrant anime character back skins and mini stickers for phones & gadgets.",
+          descBn: "ফোন ও গ্যাজেটের জন্য রঙিন অ্যানিমে ব্যাক স্কিন এবং মিনি স্টিকার সেট।"
+        },
+        "6": {
+          en: "Car Sticker",
+          bn: "কার স্টিকার",
+          descEn: "Stylish exterior & interior car sticker decals with strong adhesive.",
+          descBn: "মজবুত আঠা ও প্রিমিয়াম লুকের এক্সটেরিয়র ও ইন্টেরিয়র কার স্টিকার।"
+        },
+        "7": {
+          en: "iPhone Skin",
+          bn: "আইফোন স্কিন",
+          descEn: "Precision-cut iPhone back wrap with clean finish and edge protection.",
+          descBn: "নিখুঁত কাটিংয়ের আইফোন ব্যাক স্কিন ও এজ প্রোটেকশন।"
+        },
+        "15": {
+          en: "Camera Lens Ring",
+          bn: "ক্যামেরা লেন্স রিং",
+          descEn: "Protective camera lens rings for clear photos and scratch defense.",
+          descBn: "ক্যামেরা লেন্স সুরক্ষা ও স্ক্র্যাচ থেকে বাঁচাতে প্রোটেক্টিভ লেন্স রিং।"
+        },
+        "8": {
+          en: "Fast Charger & Cable",
+          bn: "ফাস্ট চার্জার ও ক্যাবল",
+          descEn: "Reliable fast charging adapter and braided data/charging cable.",
+          descBn: "দ্রুত চার্জিংয়ের জন্য নির্ভরযোগ্য ফাস্ট চার্জার ও ব্রেইডেড ক্যাবল।"
+        },
+        "9": {
+          en: "Sticker Hand",
+          bn: "স্টিকার হ্যান্ড",
+          descEn: "Special Sticker Hand application & alignment set for clean sticker fitting.",
+          descBn: "নিখুঁতভাবে স্টিকার বসানো ও ফিনিশিংয়ের জন্য বিশেষ স্টিকার হ্যান্ড সেট।"
+        },
+        "10": {
+          en: "9D Matte Privacy Glass",
+          bn: "৯ডি ম্যাট প্রাইভেসি গ্লাস",
+          descEn: "Anti-glare matte privacy tempered glass to protect screen and viewing angle.",
+          descBn: "স্ক্রিন সুরক্ষা ও প্রাইভেসির জন্য অ্যান্টি-গ্লেয়ার ম্যাট প্রাইভেসি গ্লাস।"
+        },
+        "11": {
+          en: "Mobile HD Poly",
+          bn: "এইচডি পলি (HD Poly)",
+          descEn: "Clear HD poly wrap in the same 8″ × 5″ mobile sticker size.",
+          descBn: "মোবাইলের স্টিকারের সমান ৮″ × ৫″ মাপের এইচডি পলি।"
+        },
+        "12": {
+          en: "Mobile Matte Poly",
+          bn: "ম্যাট পলি (Matte Poly)",
+          descEn: "Smooth matte poly wrap in the same 8″ × 5″ mobile sticker size.",
+          descBn: "মোবাইলের স্টিকারের সমান ৮″ × ৫″ মাপের ম্যাট পলি।"
+        },
+        "13": {
+          en: "Laptop Poly (16 Inch)",
+          bn: "ল্যাপটপ পলি (১৬ ইঞ্চি)",
+          descEn: "Protective laptop poly sheet for 16-inch laptops.",
+          descBn: "১৬ ইঞ্চি ল্যাপটপের মাপের ল্যাপটপ পলি।"
+        },
+        "14": {
+          en: "Laptop Poly (20 Inch)",
+          bn: "ল্যাপটপ পলি (২০ ইঞ্চি)",
+          descEn: "Protective laptop poly sheet for 20-inch laptops.",
+          descBn: "২০ ইঞ্চি ল্যাপটপের মাপের ল্যাপটপ পলি।"
+        },
+        "16": {
+          en: "Laptop Skin / Sticker (17.5″ × 12.5″)",
+          bn: "ল্যাপটপ স্কিন / স্টিকার (১৭.৫″ × ১২.৫″)",
+          descEn: "Custom & textured laptop skin/sticker with width 17.5″ and length 12.5″.",
+          descBn: "প্রস্থ ১৭.৫″ এবং লম্বা ১২.৫″ মাপের কাস্টম ও টেক্সচার ল্যাপটপ স্কিন/স্টিকার।"
+        }
+      };
+
+      const DEFAULT_ITEMS = [
+        { id: "1", title: "Custom Sticker Print", desc: "High-resolution custom printed sticker with weatherproof lamination.", category: "Custom Print", price: 250, stock: "Stock In", img: "" },
+        { id: "2", title: "Leather Sticker Collection", desc: "Premium textured leather back skin for rich grip and clean style.", category: "Leather Sticker", price: 220, stock: "Stock In", img: "" },
+        { id: "3", title: "UV Curved Glass Protector", desc: "Edge-to-edge UV tempered glass for curved and flagship displays.", category: "UV Glass", price: 450, stock: "Stock In", img: "" },
+        { id: "4", title: "Motorcycle Tank & Fairing Decal", desc: "Durable bike tank, visor & fairing decals resistant to sun and rain.", category: "Motorcycle", price: 300, stock: "Stock In", img: "" },
+        { id: "5", title: "Anime Back Sticker Set", desc: "Vibrant anime character back skins and mini stickers for phones & gadgets.", category: "Anime", price: 150, stock: "Stock In", img: "" },
+        { id: "6", title: "Car Sticker", desc: "Stylish exterior & interior car sticker decals with strong adhesive.", category: "Car", price: 350, stock: "Stock In", img: "" },
+        { id: "7", title: "iPhone Skin", desc: "Precision-cut iPhone back wrap with clean finish and edge protection.", category: "iPhone", price: 250, stock: "Stock In", img: "" },
+        { id: "15", title: "Camera Lens Ring", desc: "Protective camera lens rings for clear photos and scratch defense.", category: "iPhone", price: 180, stock: "Stock In", img: "" },
+        { id: "8", title: "Fast Charger & Cable", desc: "Reliable fast charging adapter and braided data/charging cable.", category: "Accessories", price: 400, stock: "Stock In", img: "" },
+        { id: "9", title: "Sticker Hand", desc: "Special Sticker Hand application & alignment set for clean sticker fitting.", category: "Custom Print", price: 180, stock: "Stock In", img: "" },
+        { id: "10", title: "9D Matte Privacy Glass", desc: "Anti-glare matte privacy tempered glass to protect screen and viewing angle.", category: "UV Glass", price: 320, stock: "Stock In", img: "" },
+        { id: "11", title: "Mobile HD Poly", desc: "Clear HD poly wrap in the same 8″ × 5″ mobile sticker size.", category: "Custom Print", price: 120, stock: "Stock In", img: "" },
+        { id: "12", title: "Mobile Matte Poly", desc: "Smooth matte poly wrap in the same 8″ × 5″ mobile sticker size.", category: "Custom Print", price: 150, stock: "Stock In", img: "" },
+        { id: "13", title: "Laptop Poly (16 Inch)", desc: "Protective laptop poly sheet for 16-inch laptops.", category: "Custom Print", price: 220, stock: "Stock In", img: "" },
+        { id: "14", title: "Laptop Poly (20 Inch)", desc: "Protective laptop poly sheet for 20-inch laptops.", category: "Custom Print", price: 260, stock: "Stock In", img: "" },
+        { id: "16", title: "Laptop Skin / Sticker (17.5″ × 12.5″)", desc: "Custom & textured laptop skin/sticker with width 17.5″ and length 12.5″.", category: "Custom Print", price: 350, stock: "Stock In", img: "" }
+      ];
+
+      let newItemUploadedImages = [];
+      const cardSlideIndex = {};
+
+      let state = {
+        items: loadItems(),
+        category: "ALL",
+        stock: "ALL",
+        search: "",
+        lang: localStorage.getItem(KEYS.LANG) || "en",
+        adminAuthenticated: false,
+        adminOpen: false
+      };
+
+      function getLocalizedCategory(cat) {
+        return (CAT_LABELS[state.lang] && CAT_LABELS[state.lang][cat]) || cat;
+      }
+
+      function getLocalizedItemTitle(item) {
+        if (item.customEdited) return item.title;
+        const mapped = ITEM_TRANSLATIONS[String(item.id)];
+        if (mapped) return mapped[state.lang] || item.title;
+        return item.title;
+      }
+
+      function getLocalizedItemDesc(item) {
+        if (item.customEdited) return item.desc || "";
+        const mapped = ITEM_TRANSLATIONS[String(item.id)];
+        if (mapped) {
+          return state.lang === "bn" ? (mapped.descBn || item.desc || "") : (mapped.descEn || item.desc || "");
+        }
+        return item.desc || "";
+      }
+
+      function getItemImages(item) {
+        if (!item) return [];
+        if (Array.isArray(item.images)) {
+          return item.images.filter(Boolean);
+        }
+        return item.img ? [item.img] : [];
+      }
+
+      function normalizeItemImages(item) {
+        const imgs = getItemImages(item);
+        item.images = imgs;
+        item.img = imgs[0] || "";
+        return imgs;
+      }
+
+      function renderNewItemPreviewStrip() {
+        const strip = document.getElementById("newItemPreviewStrip");
+        const clearBtn = document.getElementById("clearNewItemFileBtn");
+        const nameEl = document.getElementById("newItemFileName");
+        const bn = state.lang === "bn";
+
+        if (!newItemUploadedImages.length) {
+          strip.innerHTML = "";
+          clearBtn.classList.add("hidden");
+          nameEl.textContent = bn ? "কোনো ছবি ফাইল সিলেক্ট করা হয়নি" : "No image file chosen";
+          return;
+        }
+
+        clearBtn.classList.remove("hidden");
+        nameEl.textContent = bn
+          ? `${newItemUploadedImages.length}টি ছবি যুক্ত হয়েছে`
+          : `${newItemUploadedImages.length} image(s) added`;
+
+        strip.innerHTML = newItemUploadedImages
+          .map(
+            (src, idx) => `
+              <div class="relative h-12 w-12 overflow-hidden rounded-lg border border-[#F59E0B]">
+                <img src="${src}" alt="New item preview ${idx + 1}" class="h-full w-full object-cover" />
+                <button
+                  type="button"
+                  data-remove-new-img="${idx}"
+                  title="${bn ? "ছবিটি সরান" : "Remove image"}"
+                  class="absolute right-0.5 top-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-black/75 text-[10px] font-black text-white hover:bg-[#DC2626]"
+                >✕</button>
+              </div>
+            `
+          )
+          .join("");
+
+        strip.querySelectorAll("[data-remove-new-img]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.getAttribute("data-remove-new-img"));
+            newItemUploadedImages.splice(idx, 1);
+            renderNewItemPreviewStrip();
+          });
+        });
+      }
+
+      function loadCustomEdits() {
+        try {
+          const raw = localStorage.getItem(KEYS.CUSTOM_EDITS);
+          return raw ? JSON.parse(raw) : {};
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function saveCustomEdits(edits) {
+        try {
+          localStorage.setItem(KEYS.CUSTOM_EDITS, JSON.stringify(edits));
+        } catch (e) {}
+      }
+
+      function syncCustomEditInputs() {
+        const bn = state.lang === "bn";
+        const edits = loadCustomEdits();
+        const setValue = (id, value) => {
+          const el = document.getElementById(id);
+          if (el) el.value = value;
+        };
+
+        setValue(
+          "editCustomHeadingInput",
+          edits.customHeading || (bn ? "কাস্টমাইজ স্টিকার প্রিন্ট *" : "Customize Sticker Print *")
+        );
+        setValue(
+          "editDocRuleTextInput",
+          edits.docRuleText ||
+            (bn
+              ? "ছবিটি WhatsApp চ্যাটে অবশ্যই Document হিসেবে পাঠাব (Photo/Gallery নয়)।"
+              : "I will send the image in WhatsApp chat as a Document (not Photo/Gallery).")
+        );
+        setValue(
+          "editDemo1TitleInput",
+          edits.demo1Title || (bn ? "ডেমো ১ (500×500 px)" : "Demo 1 (500×500 px)")
+        );
+        setValue(
+          "editDemo1NoteInput",
+          edits.demo1Note || (bn ? "স্কয়ার ১:১" : "Square 1:1")
+        );
+        setValue(
+          "editDemo2TitleInput",
+          edits.demo2Title || (bn ? "ডেমো ২ (9:16 • বাধ্যতামূলক *)" : "Demo 2 (9:16 • Required *)")
+        );
+        setValue(
+          "editDemo2NoteInput",
+          edits.demo2Note || (bn ? "পোর্ট্রেট ৯:১৬" : "Portrait 9:16")
+        );
+        setValue(
+          "editDemoRuleNoteInput",
+          edits.demoRuleNote ||
+            (bn
+              ? "সঠিক সাইজের ছবি সিলেক্ট করে WhatsApp-এ টেক্সট পাঠিয়ে Document অ্যাটাচ করুন।"
+              : "Select the right-sized image, send the text on WhatsApp, and attach the Document.")
+        );
+        setValue(
+          "editQrBankLabelInput",
+          edits.qrBankLabel ||
+            (bn ? "এনসিসি ব্যাংক পিএলসি (NCC Bank) • বাংলা QR" : "NCC BANK PLC • BANGLA QR")
+        );
+        setValue(
+          "editQrDetailsInput",
+          edits.qrDetails ||
+            (bn
+              ? "ব্যাংক: এনসিসি ব্যাংক পিএলসি (NCC Bank) • মার্চেন্ট: RAKIB GADGET HOUSE (RGH) • ঠাকুরগাঁও"
+              : "Bank: NCC Bank PLC • Merchant: RAKIB GADGET HOUSE (RGH) • Thakurgaon")
+        );
+      }
+
+      function loadItems() {
+        try {
+          const raw = localStorage.getItem(KEYS.ITEMS);
+          if (!raw) return DEFAULT_ITEMS.slice();
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) && parsed.length ? parsed : DEFAULT_ITEMS.slice();
+        } catch (e) {
+          return DEFAULT_ITEMS.slice();
+        }
+      }
+
+      function saveItems() {
+        try {
+          localStorage.setItem(KEYS.ITEMS, JSON.stringify(state.items));
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function saveDemos(demos) {
+        try {
+          localStorage.setItem(KEYS.DEMOS, JSON.stringify(demos));
+        } catch (e) {}
+      }
+
+      function loadDemos() {
+        try {
+          const raw = localStorage.getItem(KEYS.DEMOS);
+          return raw ? JSON.parse(raw) : { demo1: "", demo2: "" };
+        } catch (e) {
+          return { demo1: "", demo2: "" };
+        }
+      }
+
+      function applyDemoImages() {
+        const demos = loadDemos();
+        const d1Img = document.getElementById("demo1CustomImg");
+        const d1Def = document.getElementById("demo1DefaultContent");
+        if (demos.demo1) {
+          d1Img.src = demos.demo1;
+          d1Img.classList.remove("hidden");
+          d1Def.classList.add("hidden");
+        } else {
+          d1Img.src = "";
+          d1Img.classList.add("hidden");
+          d1Def.classList.remove("hidden");
+        }
+
+        const d2Img = document.getElementById("demo2CustomImg");
+        const d2Def = document.getElementById("demo2DefaultContent");
+        if (demos.demo2) {
+          d2Img.src = demos.demo2;
+          d2Img.classList.remove("hidden");
+          d2Def.classList.add("hidden");
+        } else {
+          d2Img.src = "";
+          d2Img.classList.add("hidden");
+          d2Def.classList.remove("hidden");
+        }
+      }
+
+      function initCategorySelect() {
+        const sel = document.getElementById("newItemCategory");
+        sel.innerHTML = CATEGORIES.filter((c) => c !== "ALL")
+          .map((c) => `<option value="${c}">${getLocalizedCategory(c)}</option>`)
+          .join("");
+      }
+
+      function renderCategoryPills() {
+        const wrap = document.getElementById("categoryPills");
+        wrap.innerHTML = CATEGORIES.map((cat) => {
+          const active = state.category === cat;
+          const label = getLocalizedCategory(cat);
+          return `
+            <button
+              type="button"
+              data-cat="${cat}"
+              class="cat-btn rounded-full px-3.5 py-1.5 text-xs font-extrabold transition ${
+                active
+                  ? "bg-[#F59E0B] text-[#1E1B18] shadow-2xs"
+                  : "border border-[#F59E0B]/70 bg-[#FFEDD5] text-[#1E1B18] hover:bg-[#F59E0B] hover:text-[#1E1B18]"
+              }"
+            >
+              ${label}
+            </button>
+          `;
+        }).join("");
+
+        wrap.querySelectorAll(".cat-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.category = btn.getAttribute("data-cat");
+            renderCategoryPills();
+            renderCatalog();
+          });
+        });
+      }
+
+      function renderCatalog() {
+        const grid = document.getElementById("catalogGrid");
+        const q = state.search.trim().toLowerCase();
+        const bn = state.lang === "bn";
+
+        const filteredList = state.items.filter((item) => {
+          const matchCat = q ? true : state.category === "ALL" || item.category === state.category;
+          const matchStock = state.stock === "ALL" || item.stock === state.stock;
+          const localizedTitle = getLocalizedItemTitle(item);
+          const localizedDesc = getLocalizedItemDesc(item);
+          const localizedCat = getLocalizedCategory(item.category);
+          const matchSearch =
+            !q || `${item.title} ${localizedTitle} ${item.desc || ""} ${localizedDesc} ${item.category} ${localizedCat}`.toLowerCase().includes(q);
+          return matchCat && matchStock && matchSearch;
+        });
+
+        const getSectionPriority = (item) => {
+          const displayTitle = getLocalizedItemTitle(item);
+          const displayDesc = getLocalizedItemDesc(item);
+          const displayCat = getLocalizedCategory(item.category);
+          const text = `${item.title} ${displayTitle} ${item.desc || ""} ${displayDesc} ${item.category} ${displayCat}`;
+
+          if (item.category === "UV Glass" || /uv glass|glass|গ্লাস/i.test(text)) {
+            return 2;
+          }
+          if (item.category === "Accessories" || /accessories|charger|cable|এক্সেসরিজ|চার্জার|ক্যাবল/i.test(text)) {
+            return 3;
+          }
+          return 1;
+        };
+
+        const list = filteredList
+          .map((item, idx) => ({ item, idx }))
+          .sort((a, b) => {
+            const pDiff = getSectionPriority(a.item) - getSectionPriority(b.item);
+            return pDiff !== 0 ? pDiff : a.idx - b.idx;
+          })
+          .map((entry) => entry.item);
+
+        if (!list.length) {
+          grid.innerHTML = `
+            <div class="rounded-2xl border border-[#F59E0B]/60 bg-[#FFFDF9] p-6 text-center">
+              <p class="text-sm font-bold text-[#4A443C]">
+                ${bn ? "কোনো আইটেম পাওয়া যায়নি।" : "No matching items found."}
+              </p>
+              <button id="resetFilterBtn" type="button" class="mt-3 rounded-xl bg-[#F59E0B] px-4 py-2 text-xs font-extrabold text-[#1E1B18]">
+                ${bn ? "রিসেট করুন" : "Reset Filter"}
+              </button>
+            </div>
+          `;
+          const btn = document.getElementById("resetFilterBtn");
+          if (btn) btn.addEventListener("click", resetFilters);
+          return;
+        }
+
+        grid.innerHTML = list
+          .map((item) => {
+            const imgs = normalizeItemImages(item);
+            const activeIdx = Math.min(cardSlideIndex[item.id] || 0, Math.max(imgs.length - 1, 0));
+            cardSlideIndex[item.id] = activeIdx;
+
+            const isIn = item.stock === "Stock In";
+            const stockBadge = isIn
+              ? `<span class="inline-block rounded-md bg-[#DCFCE7] px-2 py-0.5 text-[11px] font-extrabold text-[#15803D]">${bn ? "স্টকে আছে" : "Stock In"}</span>`
+              : `<span class="inline-block rounded-md bg-[#FEE2E2] px-2 py-0.5 text-[11px] font-extrabold text-[#B91C1C]">${bn ? "স্টক আউট" : "Stock Out"}</span>`;
+
+            const displayTitle = getLocalizedItemTitle(item);
+            const displayDesc = getLocalizedItemDesc(item);
+            const displayCat = getLocalizedCategory(item.category);
+
+            const isStickerSector =
+              item.category === "Custom Print" ||
+              item.category === "Leather Sticker" ||
+              item.category === "Anime" ||
+              item.category === "Motorcycle" ||
+              item.category === "Car" ||
+              item.category === "iPhone" ||
+              /sticker|স্টিকার|skin|স্কিন|decal|ডিক্যাল|poly|পলি/i.test(`${item.title} ${displayTitle} ${item.category} ${displayCat}`);
+
+            const isLaptopSector =
+              /laptop|ল্যাপটপ/i.test(`${item.title} ${displayTitle} ${item.desc || ""} ${displayDesc} ${item.category} ${displayCat}`);
+
+            const isCameraLensBox = /camera lens|লেন্স রিং|lens ring/i.test(`${item.title} ${displayTitle}`);
+
+            const boxAspectClass = isCameraLensBox
+              ? "aspect-square w-28 sm:w-32 mx-auto"
+              : isLaptopSector
+                ? "laptop-sector-box"
+                : isStickerSector
+                  ? "sticker-sector-box"
+                  : "";
+
+            const isPolySector = /poly|পলি/i.test(`${item.title} ${displayTitle} ${item.desc || ""} ${displayDesc}`);
+
+            const sizeBadgeText = isCameraLensBox
+              ? (bn ? "ক্যামেরা লেন্স রিং" : "Camera Lens Ring")
+              : isLaptopSector && isPolySector
+                ? (bn ? "ল্যাপটপ পলি: ১৬ ইঞ্চি / ২০ ইঞ্চি" : "Laptop Poly: 16 Inch / 20 Inch")
+                : isLaptopSector
+                  ? (bn ? "ল্যাপটপ সাইজ: ১৭.৫″ × ১২.৫″" : "Laptop Size: 17.5″ × 12.5″")
+                  : isStickerSector
+                    ? (bn ? "সাইজ: ৮″ × ৫″" : "Size: 8″ × 5″")
+                    : "";
+
+            const useStandaloneBox = isLaptopSector || isStickerSector || isCameraLensBox;
+
+            const thumb = imgs.length
+              ? `
+                <div class="relative ${useStandaloneBox ? "h-full w-full" : "h-24 w-24 sm:h-28 sm:w-28"} shrink-0 overflow-hidden rounded-2xl border border-[#F59E0B]/60 bg-[#FFEDD5]">
+                  <img
+                    src="${imgs[activeIdx]}"
+                    alt="${displayTitle} (${activeIdx + 1}/${imgs.length})"
+                    class="h-full w-full object-cover"
+                    onerror="this.style.display='none'"
+                  />
+                  ${
+                    imgs.length > 1
+                      ? `
+                        <button
+                          type="button"
+                          data-prev-slide="${item.id}"
+                          aria-label="${bn ? "আগের ছবি" : "Previous image"}"
+                          class="absolute left-1 top-1/2 -translate-y-1/2 flex h-5 w-5 items-center justify-center rounded-full bg-black/65 text-[11px] font-black text-white hover:bg-[#F59E0B] hover:text-[#1E1B18]"
+                        >‹</button>
+                        <button
+                          type="button"
+                          data-next-slide="${item.id}"
+                          aria-label="${bn ? "পরের ছবি" : "Next image"}"
+                          class="absolute right-1 top-1/2 -translate-y-1/2 flex h-5 w-5 items-center justify-center rounded-full bg-black/65 text-[11px] font-black text-white hover:bg-[#F59E0B] hover:text-[#1E1B18]"
+                        >›</button>
+                        <div class="absolute bottom-1 left-1/2 -translate-x-1/2 flex items-center gap-1 rounded-full bg-black/55 px-1.5 py-0.5">
+                          ${imgs
+                            .map(
+                              (_, idx) => `
+                            <button
+                              type="button"
+                              data-dot-slide="${item.id}"
+                              data-slide-idx="${idx}"
+                              aria-label="${bn ? `ছবি ${idx + 1}` : `Image ${idx + 1}`}"
+                              class="h-1.5 rounded-full transition-all ${
+                                idx === activeIdx ? "w-3 bg-[#F59E0B]" : "w-1.5 bg-white/80"
+                              }"
+                            ></button>
+                          `
+                            )
+                            .join("")}
+                        </div>
+                      `
+                      : ""
+                  }
+                </div>
+              `
+              : `<div class="flex ${useStandaloneBox ? "h-full w-full" : "h-24 w-24 sm:h-28 sm:w-28"} shrink-0 items-center justify-center rounded-2xl bg-[#F59E0B] text-[#1E1B18] text-sm font-black">${item.category === "Custom Print" ? `৳${item.price}` : "RGH"}</div>`;
+
+            const mediaFrame = useStandaloneBox
+              ? `<div class="${boxAspectClass} overflow-hidden rounded-2xl border border-[#F59E0B]/50 bg-[#FFF8F1] p-1">${thumb}</div>`
+              : thumb;
+
+            const galleryStrip =
+              imgs.length > 1
+                ? `
+                <div class="mt-3 flex flex-wrap items-center gap-1.5 border-t border-[#F59E0B]/30 pt-2.5">
+                  ${imgs
+                    .map(
+                      (src, idx) => `
+                    <button
+                      type="button"
+                      data-dot-slide="${item.id}"
+                      data-slide-idx="${idx}"
+                      class="h-11 w-11 overflow-hidden rounded-lg border ${
+                        idx === activeIdx ? "border-2 border-[#EA580C]" : "border-[#F59E0B]/60 opacity-80 hover:opacity-100"
+                      }"
+                    >
+                      <img src="${src}" alt="${displayTitle} thumb ${idx + 1}" class="h-full w-full object-cover" />
+                    </button>
+                  `
+                    )
+                    .join("")}
+                </div>
+              `
+                : "";
+
+            const adminControls = state.adminAuthenticated && state.adminOpen
+              ? `
+              <div class="mt-3 space-y-2 border-t border-dashed border-[#F59E0B]/50 pt-3">
+                <p class="text-[11px] font-extrabold text-[#1E1B18]">${bn ? "নাম, বিবরণ, গ্যালারি ছবি, ক্যাটাগরি ও দাম এডিট করুন:" : "Edit Title, Description, Gallery Images, Category & Price:"}</p>
+                <input type="text" value="${item.title}" data-edit-title="${item.id}" class="w-full rounded-xl border border-[#F59E0B]/70 bg-white px-3 py-1.5 text-xs font-medium text-[#1E1B18]" />
+                <input type="text" value="${item.desc || ""}" placeholder="${bn ? "প্রোডাক্ট বিবরণ..." : "Product description..."}" data-edit-desc="${item.id}" class="w-full rounded-xl border border-[#F59E0B]/70 bg-white px-3 py-1.5 text-xs font-medium text-[#1E1B18]" />
+                <div class="space-y-2 rounded-xl border border-[#F59E0B]/50 bg-[#FFF8F1] p-2">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" data-upload-item-img="${item.id}" class="rounded-lg border border-[#F59E0B] bg-[#FFEDD5] px-2.5 py-1 text-[11px] font-extrabold text-black hover:bg-[#F59E0B]">${bn ? "+ একাধিক ছবি যুক্ত করুন" : "+ Add Image(s)"}</button>
+                    <button type="button" data-add-url-img="${item.id}" class="rounded-lg border border-[#F59E0B]/70 bg-white px-2.5 py-1 text-[11px] font-bold text-[#1E1B18] hover:bg-[#FFEDD5]">${bn ? "+ URL ছবি" : "+ Add URL"}</button>
+                    ${imgs.length ? `<button type="button" data-clear-item-img="${item.id}" class="rounded-lg border border-[#F59E0B]/60 bg-white px-2.5 py-1 text-[11px] font-bold text-[#9A3412] hover:bg-[#FFEDD5]">${bn ? "সব ছবি মুছুন" : "Clear All"}</button>` : ""}
+                    <input type="file" accept="image/*" multiple data-item-file-input="${item.id}" class="hidden" />
+                  </div>
+                  <input type="text" placeholder="${bn ? "ছবির লিংক (URL) লিখে + URL ছবি চাপুন..." : "Image URL then click + Add URL..."}" data-item-url-input="${item.id}" class="w-full rounded-lg border border-[#F59E0B]/60 bg-white px-2.5 py-1 text-[11px] font-medium text-[#1E1B18]" />
+                  ${
+                    imgs.length
+                      ? `
+                        <div class="flex flex-wrap gap-2">
+                          ${imgs
+                            .map(
+                              (src, idx) => `
+                            <div class="group relative h-12 w-12 overflow-hidden rounded-lg border border-[#F59E0B]">
+                              <img src="${src}" alt="Gallery ${idx + 1}" class="h-full w-full object-cover" />
+                              <button
+                                type="button"
+                                data-remove-single-img="${item.id}"
+                                data-img-idx="${idx}"
+                                title="${bn ? "এই ছবিটি সরান" : "Remove image"}"
+                                class="absolute right-0.5 top-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-black/75 text-[10px] font-black text-white hover:bg-[#DC2626]"
+                              >✕</button>
+                            </div>
+                          `
+                            )
+                            .join("")}
+                        </div>
+                      `
+                      : ""
+                  }
+                </div>
+                <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                  <select data-edit-cat="${item.id}" class="rounded-xl border border-[#F59E0B]/70 bg-white px-2.5 py-1.5 text-xs font-bold text-[#1E1B18]">
+                    ${CATEGORIES.filter((c) => c !== "ALL")
+                      .map((c) => `<option value="${c}" ${item.category === c ? "selected" : ""}>${getLocalizedCategory(c)}</option>`)
+                      .join("")}
+                  </select>
+                  <input type="number" value="${item.price}" data-edit-price="${item.id}" class="rounded-xl border border-[#F59E0B]/70 bg-white px-2.5 py-1.5 text-xs font-bold text-[#1E1B18]" />
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <select data-edit-stock="${item.id}" class="rounded-xl border border-[#F59E0B]/70 bg-white px-2.5 py-1.5 text-xs font-bold text-[#1E1B18]">
+                    <option value="Stock In" ${item.stock === "Stock In" ? "selected" : ""}>${bn ? "স্টকে আছে" : "Stock In"}</option>
+                    <option value="Stock Out" ${item.stock === "Stock Out" ? "selected" : ""}>${bn ? "স্টক আউট" : "Stock Out"}</option>
+                  </select>
+                  <button type="button" data-save-item="${item.id}" class="relative z-10 cursor-pointer rounded-xl bg-[#F59E0B] px-3.5 py-1.5 text-xs font-extrabold text-[#1E1B18] shadow-2xs hover:bg-[#EA580C] hover:text-white">${bn ? "সেভ" : "Save"}</button>
+                  <button type="button" data-del-item="${item.id}" class="relative z-10 cursor-pointer rounded-xl border border-[#F59E0B] bg-[#FFEDD5] px-3 py-1.5 text-xs font-bold text-[#EA580C] hover:bg-[#FEE2E2]">${bn ? "ডিলিট" : "Delete"}</button>
+                  <span data-save-status="${item.id}" class="text-[11px] font-bold text-[#15803D]"></span>
+                </div>
+              </div>
+            `
+              : "";
+
+            return `
+              <article class="rounded-3xl border border-[#F59E0B]/60 bg-[#FFFDF9] p-4 shadow-2xs">
+                <div class="${useStandaloneBox ? "space-y-3" : "flex items-start gap-3.5"}">
+                  ${mediaFrame}
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-xs font-semibold text-[#6E655B]">${displayCat}</span>
+                      <button
+                        type="button"
+                        data-order-item="${item.title}"
+                        class="order-btn rounded-lg bg-[#FFEDD5] px-2.5 py-1 text-[11px] font-extrabold text-[#EA580C] hover:bg-[#F59E0B] hover:text-[#1E1B18]"
+                      >
+                        ${bn ? "অর্ডার" : "Order"}
+                      </button>
+                    </div>
+                    <h3 class="mt-0.5 text-base font-black text-[#1E1B18]">${displayTitle}</h3>
+                    ${displayDesc ? `<p class="mt-1 text-xs leading-relaxed text-[#5E554B]">${displayDesc}</p>` : ""}
+                    <div class="mt-1.5 flex flex-wrap items-center gap-1.5">${stockBadge}${sizeBadgeText ? `<span class="inline-block rounded-md bg-[#FFF3E2] px-2 py-0.5 text-[10px] font-extrabold text-[#9A3412]">${sizeBadgeText}</span>` : ""}</div>
+                    <div class="mt-2 inline-block rounded-lg bg-[#FFEDD5] px-2.5 py-1 text-xs font-black text-[#EA580C]">
+                      ৳${item.price}
+                    </div>
+                  </div>
+                </div>
+                ${galleryStrip}
+                ${adminControls}
+              </article>
+            `;
+          })
+          .join("");
+
+        grid.querySelectorAll("[data-prev-slide]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-prev-slide");
+            const item = state.items.find((x) => x.id === id);
+            if (!item) return;
+            const imgs = normalizeItemImages(item);
+            if (imgs.length <= 1) return;
+            const cur = cardSlideIndex[id] || 0;
+            cardSlideIndex[id] = (cur - 1 + imgs.length) % imgs.length;
+            renderCatalog();
+          });
+        });
+
+        grid.querySelectorAll("[data-next-slide]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-next-slide");
+            const item = state.items.find((x) => x.id === id);
+            if (!item) return;
+            const imgs = normalizeItemImages(item);
+            if (imgs.length <= 1) return;
+            const cur = cardSlideIndex[id] || 0;
+            cardSlideIndex[id] = (cur + 1) % imgs.length;
+            renderCatalog();
+          });
+        });
+
+        grid.querySelectorAll("[data-dot-slide]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-dot-slide");
+            const idx = Number(btn.getAttribute("data-slide-idx") || 0);
+            cardSlideIndex[id] = idx;
+            renderCatalog();
+          });
+        });
+
+        grid.querySelectorAll(".order-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const title = btn.getAttribute("data-order-item");
+            const msg = encodeURIComponent(
+              `Assalamu Alaikum RAKIB GADGET HOUSE (RGH),\nI want to order: ${title}`
+            );
+            window.open(`https://wa.me/8801344151460?text=${msg}`, "_blank", "noopener");
+          });
+        });
+
+        grid.querySelectorAll("[data-upload-item-img]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-upload-item-img");
+            const fileInput = grid.querySelector(`[data-item-file-input="${id}"]`);
+            if (fileInput) fileInput.click();
+          });
+        });
+
+        grid.querySelectorAll("[data-add-url-img]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-add-url-img");
+            const urlInput = grid.querySelector(`[data-item-url-input="${id}"]`);
+            const urlVal = urlInput ? urlInput.value.trim() : "";
+            if (!urlVal) return;
+            const item = state.items.find((x) => x.id === id);
+            if (!item) return;
+            const imgs = normalizeItemImages(item);
+            imgs.push(urlVal);
+            item.images = imgs;
+            item.img = imgs[0] || "";
+            cardSlideIndex[id] = imgs.length - 1;
+            saveItems();
+            renderCatalog();
+          });
+        });
+
+        grid.querySelectorAll("[data-item-file-input]").forEach((input) => {
+          input.addEventListener("change", (e) => {
+            const id = input.getAttribute("data-item-file-input");
+            const files = Array.from(e.target.files || []);
+            if (!files.length) return;
+            readMultipleImageFiles(files, (dataUrls) => {
+              const item = state.items.find((x) => x.id === id);
+              if (!item || !dataUrls.length) return;
+              const imgs = normalizeItemImages(item);
+              item.images = imgs.concat(dataUrls);
+              item.img = item.images[0] || "";
+              cardSlideIndex[id] = item.images.length - dataUrls.length;
+              saveItems();
+              renderCatalog();
+            });
+          });
+        });
+
+        grid.querySelectorAll("[data-remove-single-img]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-remove-single-img");
+            const idx = Number(btn.getAttribute("data-img-idx"));
+            const item = state.items.find((x) => x.id === id);
+            if (!item) return;
+            const imgs = normalizeItemImages(item);
+            imgs.splice(idx, 1);
+            item.images = imgs;
+            item.img = imgs[0] || "";
+            cardSlideIndex[id] = Math.max(0, Math.min(cardSlideIndex[id] || 0, imgs.length - 1));
+            saveItems();
+            renderCatalog();
+          });
+        });
+
+        grid.querySelectorAll("[data-clear-item-img]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-clear-item-img");
+            const item = state.items.find((x) => x.id === id);
+            if (!item) return;
+            item.images = [];
+            item.img = "";
+            cardSlideIndex[id] = 0;
+            saveItems();
+            renderCatalog();
+          });
+        });
+
+        grid.querySelectorAll("[data-save-item]").forEach((btn) => {
+          btn.addEventListener("click", (ev) => {
+            ev.preventDefault();
+            ev.stopPropagation();
+            const id = btn.getAttribute("data-save-item");
+            const item = state.items.find((x) => String(x.id) === String(id));
+            if (!item) return;
+
+            const titleInput = grid.querySelector(`[data-edit-title="${id}"]`);
+            const descInput = grid.querySelector(`[data-edit-desc="${id}"]`);
+            const catSelect = grid.querySelector(`[data-edit-cat="${id}"]`);
+            const priceInput = grid.querySelector(`[data-edit-price="${id}"]`);
+            const stockSelect = grid.querySelector(`[data-edit-stock="${id}"]`);
+            const statusEl = grid.querySelector(`[data-save-status="${id}"]`);
+
+            if (titleInput) item.title = titleInput.value.trim() || item.title;
+            if (descInput) item.desc = descInput.value.trim();
+            if (catSelect) item.category = catSelect.value;
+            if (priceInput) item.price = Number(priceInput.value || 0);
+            if (stockSelect) item.stock = stockSelect.value;
+            item.customEdited = true;
+
+            const savedOk = saveItems();
+            renderCatalog();
+            const updatedStatusEl = grid.querySelector(`[data-save-status="${id}"]`);
+            if (updatedStatusEl) {
+              updatedStatusEl.textContent = savedOk
+                ? (state.lang === "bn" ? "✓ সেভ হয়েছে!" : "✓ Saved!")
+                : (state.lang === "bn" ? "⚠ ছবির সাইজ বেশি হওয়ায় স্টোরেজে জায়গা হচ্ছে না" : "⚠ Storage full—try fewer/smaller images");
+            }
+            if (statusEl && !updatedStatusEl) {
+              statusEl.textContent = state.lang === "bn" ? "✓ সেভ হয়েছে!" : "✓ Saved!";
+            }
+          });
+        });
+
+        grid.querySelectorAll("[data-del-item]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-del-item");
+            state.items = state.items.filter((x) => x.id !== id);
+            saveItems();
+            renderCatalog();
+          });
+        });
+      }
+
+      function resetFilters() {
+        state.category = "ALL";
+        state.stock = "ALL";
+        state.search = "";
+        document.getElementById("topSearchInput").value = "";
+        document.getElementById("catalogFilterInput").value = "";
+        document.getElementById("stockFilterSelect").value = "ALL";
+        document.getElementById("clearTopSearchBtn").classList.add("hidden");
+        renderCategoryPills();
+        renderCatalog();
+      }
+
+      function applyLanguage() {
+        const bn = state.lang === "bn";
+        const edits = loadCustomEdits();
+        const setText = (id, value) => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = value;
+        };
+        const setHtml = (id, value) => {
+          const el = document.getElementById(id);
+          if (el) el.innerHTML = value;
+        };
+        const setPlaceholder = (id, value) => {
+          const el = document.getElementById(id);
+          if (el) el.placeholder = value;
+        };
+
+        try {
+          document.documentElement.lang = bn ? "bn" : "en";
+          setText("langToggleBtn", bn ? "EN / বাংলা" : "বাংলা / EN");
+          setText("adminToggleBtn", bn ? "অ্যাডমিন মোড" : "Admin Mode");
+          setText("adminLogoutBtn", bn ? "লক করুন" : "Lock Admin");
+          setText("adminLoginTitle", bn ? "অ্যাডমিন লগইন" : "Admin Login");
+          setText("adminIdLabel", bn ? "অ্যাডমিন আইডি" : "Admin ID");
+          setText("adminPassLabel", bn ? "পাসওয়ার্ড" : "Password");
+          setText("adminLoginSubmitBtn", bn ? "অ্যাডমিন প্যানেল খুলুন" : "Unlock Admin Panel");
+          setText(
+            "heroPillText",
+            bn
+              ? "RAKIB GADGET HOUSE • ঠাকুরগাঁও শোরুম"
+              : "RAKIB GADGET HOUSE • Thakurgaon Showroom"
+          );
+          setText(
+            "heroHeadlineText",
+            bn
+              ? "আপনার ডিভাইসকে দিন নতুন ও প্রিমিয়াম লুক!"
+              : "Give Your Device a Fresh & Premium Look!"
+          );
+          setText(
+            "heroBodyText",
+            bn
+              ? "সব মডেলের মোবাইলের 3D, হাই-কোয়ালিটি ও কাস্টমাইজ স্টিকার, টেক্সচার স্কিন, ল্যাপটপ স্কিন, কাস্টম স্টিকার এবং অরিজিনাল মোবাইল এক্সেসরিজ—এখনই অনলাইনে অর্ডার করুন অথবা ঠাকুরগাঁওয়ের আমাদের শোরুমে ভিজিট করুন।"
+              : "3D, high-quality & custom stickers, texture skins, laptop skins, custom prints & original mobile accessories for all phone models—order online now or visit our showroom in Thakurgaon."
+          );
+
+          setText(
+            "adminHeadingText",
+            bn
+              ? "অ্যাডমিন মোড — নতুন প্রোডাক্ট যোগ করুন"
+              : "Admin Mode — Add New Product"
+          );
+          setText("resetCatalogBtn", bn ? "ডিফল্ট আইটেম রিসেট" : "Reset Default Items");
+          setPlaceholder("newItemTitle", bn ? "আইটেমের নাম..." : "Item title...");
+          setPlaceholder("newItemDesc", bn ? "সংক্ষিপ্ত বিবরণ..." : "Short description...");
+          setPlaceholder("newItemPrice", bn ? "দাম (৳)" : "Price (৳)");
+          setText("optNewStockIn", bn ? "স্টকে আছে" : "Stock In");
+          setText("optNewStockOut", bn ? "স্টক আউট" : "Stock Out");
+          setPlaceholder("newItemImageUrl", bn ? "অথবা ছবির লিংক (URL)..." : "Or Image URL...");
+          setText("uploadNewItemFileBtn", bn ? "↑ প্রোডাক্ট ছবি আপলোড" : "↑ Upload Product Image(s)");
+          setText("clearNewItemFileBtn", bn ? "ছবি মুছুন" : "Clear Images");
+          if (!newItemUploadedImages.length) {
+            setText("newItemFileName", bn ? "কোনো ছবি ফাইল সিলেক্ট করা হয়নি" : "No image file chosen");
+          }
+          setText("addItemBtn", bn ? "+ আইটেম যোগ করুন" : "+ Add Item");
+
+          setText(
+            "adminDemoHeading",
+            bn
+              ? "ডেমো ১ ও ডেমো ২ কাস্টম ছবি (শুধুমাত্র অ্যাডমিন)"
+              : "Demo 1 & Demo 2 Custom Images (Admin Only)"
+          );
+          setText("uploadDemo1Btn", bn ? "↑ ডেমো ১ ছবি" : "↑ Demo 1 Image");
+          setText("resetDemo1Btn", bn ? "রিসেট ১" : "Reset 1");
+          setText("uploadDemo2Btn", bn ? "↑ ডেমো ২ ছবি" : "↑ Demo 2 Image");
+          setText("resetDemo2Btn", bn ? "রিসেট ২" : "Reset 2");
+          setText(
+            "adminCustomEditorHeading",
+            bn
+              ? "কাস্টমাইজ স্টিকার, ডেমো নোট ও বাংলা QR তথ্য এডিট (শুধুমাত্র অ্যাডমিন)"
+              : "Edit Customize Sticker Print, Demo Labels & Bangla QR Details (Admin Only)"
+          );
+          setText(
+            "resetCustomTextsBtn",
+            bn ? "সেকশন টেক্সট রিসেট" : "Reset Section Texts"
+          );
+          setText(
+            "saveCustomTextsBtn",
+            bn ? "সেকশন এডিট সেভ করুন" : "Save Section Edits"
+          );
+
+          setText(
+            "adminMediaHeading",
+            bn
+              ? "শপ মিডিয়া ও QR আপলোড (শুধুমাত্র অ্যাডমিন)"
+              : "Store Media & QR Uploads (Admin Only)"
+          );
+          setText("editCoverBtn", bn ? "↑ কভার ফটো আপলোড" : "↑ Upload Cover Photo");
+          setText("resetCoverBtn", bn ? "কভার রিসেট" : "Reset Cover");
+          setText("editBadgeBtn", bn ? "✎ লোগো আপলোড (উপর ও ফুটার)" : "✎ Upload Logo (Header & Footer)");
+          setText("footerResetLogoBtn", bn ? "লোগো রিসেট" : "Reset Logo");
+          setText("uploadQrBtn", bn ? "↑ বাংলা QR আপলোড" : "↑ Upload Bangla QR");
+          setText("resetQrBtn", bn ? "ডিফল্ট QR রিসেট" : "Reset Default QR");
+
+          setText("optStockAll", bn ? "সব স্টক স্ট্যাটাস" : "All Stock Status");
+          setText("optStockIn", bn ? "স্টকে আছে" : "Stock In");
+          setText("optStockOut", bn ? "স্টক আউট" : "Stock Out");
+          setPlaceholder(
+            "catalogFilterInput",
+            bn ? "নাম বা ক্যাটাগরি দিয়ে খুঁজুন..." : "Filter by item name or category..."
+          );
+
+          setText(
+            "customSubBadge",
+            bn ? "কাস্টমাইজ স্টিকার প্রিন্ট *" : "CUSTOMIZE STICKER PRINT *"
+          );
+          const defaultCustomHeading = bn
+            ? 'কাস্টমাইজ স্টিকার প্রিন্ট <span class="text-[#DC2626]">*</span>'
+            : 'Customize Sticker Print <span class="text-[#DC2626]">*</span>';
+          setHtml(
+            "customSubHeading",
+            edits.customHeading
+              ? `${edits.customHeading} <span class="text-[#DC2626]">*</span>`
+              : defaultCustomHeading
+          );
+          setHtml(
+            "demoRulesTitle",
+            bn
+              ? 'ডেমো স্যাম্পল, পরিমাপ ও বাধ্যতামূলক নিয়ম <span class="text-[#DC2626]">*</span>'
+              : 'Demo Sample, Size &amp; Mandatory Rules <span class="text-[#DC2626]">*</span>'
+          );
+          setText("viewOnlyBadge", bn ? "শুধু দেখার জন্য" : "View Only");
+          setText(
+            "demo1LabelTop",
+            edits.demo1Title || (bn ? "ডেমো ১ (500×500 px)" : "Demo 1 (500×500 px)")
+          );
+          setText("demo1BoxText", bn ? "ডেমো ১" : "Demo 1");
+          setText("demo1StatusPill", bn ? "✕ এড়িয়ে চলুন" : "✕ Avoid");
+          setText("demo1SubNote", edits.demo1Note || (bn ? "স্কয়ার ১:১" : "Square 1:1"));
+          setText(
+            "demo2LabelTop",
+            edits.demo2Title || (bn ? "ডেমো ২ (9:16 • বাধ্যতামূলক *)" : "Demo 2 (9:16 • Required *)")
+          );
+          setText("demo2BoxText", bn ? "ডেমো ২" : "Demo 2");
+          setText("demo2StatusPill", bn ? "✓ সঠিক সাইজ" : "✓ Recommended");
+          setText(
+            "demo2SubNote",
+            edits.demo2Note || (bn ? "পোর্ট্রেট ৯:১৬" : "Portrait 9:16")
+          );
+
+          setText(
+            "rulesHeading",
+            bn ? "পরিমাপ ও বাধ্যতামূলক শর্ত (*):" : "Size & Mandatory Rules (*):"
+          );
+          setHtml(
+            "ruleItem1",
+            bn
+              ? '<strong>পরিমাপ:</strong> Demo 1 (500×500 px) <span class="ml-0.5 inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#DC2626] text-xs font-black leading-none text-white align-middle">✕</span> • Demo 2 (9:16 Required Size / Custom) <span class="ml-0.5 inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#16A34A] text-xs font-black leading-none text-white align-middle">✓</span>'
+              : '<strong>Size:</strong> Demo 1 (500×500 px) <span class="ml-0.5 inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#DC2626] text-xs font-black leading-none text-white align-middle">✕</span> • Demo 2 (9:16 Required Size / Custom) <span class="ml-0.5 inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#16A34A] text-xs font-black leading-none text-white align-middle">✓</span>'
+          );
+          setHtml(
+            "ruleItem2",
+            bn
+              ? "<strong>বাধ্যতামূলক (*):</strong> ফাইল সিলেক্ট করতে হবে এবং WhatsApp চ্যাটে Attach (📎) → Document হিসেবে পাঠাতে হবে (Photo/Gallery নয়)।"
+              : "<strong>Mandatory (*):</strong> You must select a file and send it in WhatsApp chat via Attach (📎) → Document (not Photo/Gallery)."
+          );
+          const defaultRule3 = bn
+            ? "<strong>নোট:</strong> সঠিক সাইজের ছবি সিলেক্ট করে WhatsApp-এ টেক্সট পাঠিয়ে Document অ্যাটাচ করুন।"
+            : "<strong>Note:</strong> Select the right-sized image, send the text on WhatsApp, and attach the Document.";
+          setHtml(
+            "ruleItem3",
+            edits.demoRuleNote
+              ? `<strong>${bn ? "নোট:" : "Note:"}</strong> ${edits.demoRuleNote}`
+              : defaultRule3
+          );
+
+          setText("phoneModelLabel", bn ? "ফোনের মডেল" : "Phone Model");
+          setPlaceholder(
+            "phoneModelInput",
+            bn ? "যেমন: iPhone 15, iQOO Neo 9..." : "e.g., iPhone 15, iQOO Neo 9..."
+          );
+          setText("designFileLabel", bn ? "ডিজাইন / ছবি ফাইল (Document)" : "Design / Image File (Document)");
+          setText("chooseDesignFileBtn", bn ? "ফাইল সিলেক্ট করুন" : "Choose File");
+          const fileNameSpan = document.getElementById("designFileName");
+          if (fileNameSpan && fileNameSpan.getAttribute("data-no-file") === "true") {
+            fileNameSpan.textContent = bn ? "কোনো ফাইল সিলেক্ট করা হয়নি" : "No file chosen";
+          }
+          setText(
+            "docRuleText",
+            edits.docRuleText ||
+              (bn
+                ? "ছবিটি WhatsApp চ্যাটে অবশ্যই Document হিসেবে পাঠাব (Photo/Gallery নয়)।"
+                : "I will send the image in WhatsApp chat as a Document (not Photo/Gallery).")
+          );
+          setText(
+            "sendDesignWhatsappBtn",
+            bn ? "* WhatsApp-এ ডিজাইন পাঠান (Document)" : "* Send Design via WhatsApp (Document)"
+          );
+
+          setText(
+            "qrSubHeaderText",
+            bn ? "বাংলা QR • পেমেন্ট অপশন" : "BANGLA QR • পেমেন্ট অপশন"
+          );
+          setText("scanToPayBadge", "পেমেন্ট অপশন");
+          setText("tabBanglaQrBtn", bn ? "বাংলা QR (স্ক্যান)" : "Bangla QR (Scan)");
+          setText("tabPaymentOptionBtn", bn ? "পেমেন্ট অপশন (পে)" : "Payment Option (Pay)");
+          setText(
+            "paymentOptionHeading",
+            bn
+              ? "RAKIB GADGET HOUSE — পেমেন্ট অপশন"
+              : "RAKIB GADGET HOUSE — PAYMENT OPTION"
+          );
+          setText("bkashLabelText", bn ? "বিকাশ নম্বর" : "bKash Number");
+          setText("copyPaymentNumBtn", bn ? "কপি" : "Copy");
+          setHtml(
+            "paymentInstructionText",
+            bn
+              ? "<strong>01344151460</strong> নম্বরে বিকাশ পেমেন্ট করুন অথবা বাংলা QR স্ক্যান করে নিচে TrxID দিন।"
+              : "Send payment to <strong>01344151460</strong> or scan Bangla QR, then enter TrxID below."
+          );
+          setText("qrCardTitle", bn ? "বাংলা QR" : "BANGLA QR");
+          setText("merchantLabelText", bn ? "মার্চেন্ট" : "MERCHANT");
+          setText(
+            "nccBankLabelText",
+            edits.qrBankLabel ||
+              (bn ? "এনসিসি ব্যাংক পিএলসি (NCC Bank) • বাংলা QR" : "NCC BANK PLC • BANGLA QR")
+          );
+          setText("qrCardUploadBtn", bn ? "↑ বাংলা QR আপলোড" : "↑ Upload Bangla QR");
+          setText("qrCardResetBtn", bn ? "QR রিসেট" : "Reset QR");
+          setText(
+            "qrBankDetailsText",
+            edits.qrDetails ||
+              (bn
+                ? "ব্যাংক: এনসিসি ব্যাংক পিএলসি (NCC Bank) • মার্চেন্ট: RAKIB GADGET HOUSE (RGH) • ঠাকুরগাঁও"
+                : "Bank: NCC Bank PLC • Merchant: RAKIB GADGET HOUSE (RGH) • Thakurgaon")
+          );
+          setText("optPayQr", bn ? "বাংলা QR" : "Bangla QR");
+          setText("optPayBkash", bn ? "বিকাশ" : "bKash");
+          setPlaceholder("trxIdInput", bn ? "TrxID বা শেষ ৪ ডিজিট..." : "TrxID or last 4 digits...");
+          setText(
+            "confirmOrderWhatsappBtn",
+            bn ? "WhatsApp-এ অর্ডার কনফার্ম করুন" : "Confirm Order on WhatsApp"
+          );
+
+          syncCustomEditInputs();
+          initCategorySelect();
+          renderCategoryPills();
+          renderCatalog();
+        } catch (err) {}
+      }
+
+      function persistMediaKey(key, dataUrl) {
+        try {
+          localStorage.setItem(key, dataUrl);
+          return true;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function readImageFile(file, cb) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          if (!ev || !ev.target || !ev.target.result) return;
+          const rawDataUrl = ev.target.result;
+          const img = new Image();
+          img.onload = function () {
+            try {
+              const maxDim = 1400;
+              let { width, height } = img;
+              if (width > maxDim || height > maxDim) {
+                const scale = Math.min(maxDim / width, maxDim / height);
+                width = Math.round(width * scale);
+                height = Math.round(height * scale);
+              }
+              const canvas = document.createElement("canvas");
+              canvas.width = width;
+              canvas.height = height;
+              const ctx = canvas.getContext("2d");
+              ctx.drawImage(img, 0, 0, width, height);
+              const compressed = canvas.toDataURL("image/jpeg", 0.85);
+              cb(compressed.length < rawDataUrl.length ? compressed : rawDataUrl);
+            } catch (err) {
+              cb(rawDataUrl);
+            }
+          };
+          img.onerror = function () {
+            cb(rawDataUrl);
+          };
+          img.src = rawDataUrl;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function readMultipleImageFiles(files, cb) {
+        const list = Array.from(files || []);
+        if (!list.length) return;
+        const results = [];
+        let done = 0;
+        list.forEach((file) => {
+          const reader = new FileReader();
+          reader.onload = function (ev) {
+            if (ev && ev.target && ev.target.result) {
+              results.push(ev.target.result);
+            }
+            done += 1;
+            if (done === list.length) {
+              cb(results);
+            }
+          };
+          reader.onerror = function () {
+            done += 1;
+            if (done === list.length) {
+              cb(results);
+            }
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function applySavedMedia() {
+        try {
+          const coverData = localStorage.getItem(KEYS.COVER);
+          if (coverData) {
+            const img = document.getElementById("coverImagePreview");
+            if (img) {
+              img.src = coverData;
+              img.classList.remove("hidden");
+            }
+          }
+
+          const logoData = localStorage.getItem(KEYS.LOGO);
+          if (logoData) {
+            const bImg = document.getElementById("profileBadgeImg");
+            const bDef = document.getElementById("profileBadgeDefault");
+            if (bImg) {
+              bImg.src = logoData;
+              bImg.classList.remove("hidden");
+            }
+            if (bDef) bDef.classList.add("hidden");
+
+            const fImg = document.getElementById("footerLogoImg");
+            const fTxt = document.getElementById("footerLogoText");
+            if (fImg) {
+              fImg.src = logoData;
+              fImg.classList.remove("hidden");
+            }
+            if (fTxt) fTxt.classList.add("hidden");
+          }
+
+          const qrData = localStorage.getItem(KEYS.QR);
+          if (qrData) {
+            const qImg = document.getElementById("uploadedQrImg");
+            const qSvg = document.getElementById("defaultQrSvg");
+            if (qImg) {
+              qImg.src = qrData;
+              qImg.classList.remove("hidden");
+            }
+            if (qSvg) qSvg.classList.add("hidden");
+          }
+
+          applyDemoImages();
+        } catch (err) {}
+      }
+
+      function openAdminLoginModal() {
+        const modal = document.getElementById("adminLoginModal");
+        document.getElementById("adminIdInput").value = "";
+        document.getElementById("adminPassInput").value = "";
+        document.getElementById("adminLoginError").textContent = "";
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+
+      function closeAdminLoginModal() {
+        const modal = document.getElementById("adminLoginModal");
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+
+      function bindEvents() {
+        const topSearch = document.getElementById("topSearchInput");
+        const clearTopBtn = document.getElementById("clearTopSearchBtn");
+        const catFilterInput = document.getElementById("catalogFilterInput");
+
+        topSearch.addEventListener("input", () => {
+          state.search = topSearch.value;
+          catFilterInput.value = topSearch.value;
+          clearTopBtn.classList.toggle("hidden", !topSearch.value.trim());
+          renderCatalog();
+        });
+
+        clearTopBtn.addEventListener("click", () => {
+          state.search = "";
+          topSearch.value = "";
+          catFilterInput.value = "";
+          clearTopBtn.classList.add("hidden");
+          renderCatalog();
+        });
+
+        catFilterInput.addEventListener("input", () => {
+          state.search = catFilterInput.value;
+          topSearch.value = catFilterInput.value;
+          clearTopBtn.classList.toggle("hidden", !catFilterInput.value.trim());
+          renderCatalog();
+        });
+
+        document.getElementById("stockFilterSelect").addEventListener("change", (e) => {
+          state.stock = e.target.value;
+          renderCatalog();
+        });
+
+        document.getElementById("langToggleBtn").addEventListener("click", () => {
+          state.lang = state.lang === "bn" ? "en" : "bn";
+          localStorage.setItem(KEYS.LANG, state.lang);
+          applyLanguage();
+        });
+
+        document.getElementById("adminToggleBtn").addEventListener("click", () => {
+          if (!state.adminAuthenticated) {
+            openAdminLoginModal();
+            return;
+          }
+          state.adminOpen = !state.adminOpen;
+          document.getElementById("adminPanel").classList.toggle("hidden", !state.adminOpen);
+          document.getElementById("coverCardUploadBtn").classList.toggle("hidden", !state.adminOpen);
+          renderCatalog();
+        });
+
+        document.getElementById("adminLogoutBtn").addEventListener("click", () => {
+          state.adminAuthenticated = false;
+          state.adminOpen = false;
+          document.getElementById("adminPanel").classList.add("hidden");
+          document.getElementById("coverCardUploadBtn").classList.add("hidden");
+          renderCatalog();
+        });
+
+        document.getElementById("closeAdminLoginBtn").addEventListener("click", closeAdminLoginModal);
+        document.getElementById("adminLoginModal").addEventListener("click", (e) => {
+          if (e.target.id === "adminLoginModal") closeAdminLoginModal();
+        });
+
+        document.getElementById("adminLoginForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const enteredId = document.getElementById("adminIdInput").value.trim();
+          const enteredPass = document.getElementById("adminPassInput").value;
+          const errEl = document.getElementById("adminLoginError");
+          const bn = state.lang === "bn";
+
+          if (enteredId === ADMIN_CREDENTIALS.id && enteredPass === ADMIN_CREDENTIALS.pass) {
+            state.adminAuthenticated = true;
+            state.adminOpen = true;
+            errEl.textContent = "";
+            closeAdminLoginModal();
+            document.getElementById("adminPanel").classList.remove("hidden");
+            document.getElementById("coverCardUploadBtn").classList.remove("hidden");
+            renderCatalog();
+          } else {
+            errEl.textContent = bn
+              ? "ভুল Admin ID বা Password দিয়েছেন।"
+              : "Invalid Admin ID or Password.";
+          }
+        });
+
+        const newItemFileInput = document.getElementById("newItemImageFile");
+        const clearNewItemFileBtn = document.getElementById("clearNewItemFileBtn");
+        document.getElementById("uploadNewItemFileBtn").addEventListener("click", () => {
+          newItemFileInput.click();
+        });
+        newItemFileInput.addEventListener("change", (e) => {
+          const files = Array.from(e.target.files || []);
+          if (!files.length) return;
+          readMultipleImageFiles(files, (dataUrls) => {
+            newItemUploadedImages = newItemUploadedImages.concat(dataUrls);
+            newItemFileInput.value = "";
+            renderNewItemPreviewStrip();
+          });
+        });
+        clearNewItemFileBtn.addEventListener("click", () => {
+          newItemUploadedImages = [];
+          newItemFileInput.value = "";
+          renderNewItemPreviewStrip();
+        });
+
+        document.getElementById("addItemBtn").addEventListener("click", () => {
+          const titleEl = document.getElementById("newItemTitle");
+          const catEl = document.getElementById("newItemCategory");
+          const descEl = document.getElementById("newItemDesc");
+          const priceEl = document.getElementById("newItemPrice");
+          const stockEl = document.getElementById("newItemStock");
+          const imgEl = document.getElementById("newItemImageUrl");
+          const msgEl = document.getElementById("adminMsg");
+          const bn = state.lang === "bn";
+
+          const title = titleEl.value.trim();
+          const price = Number(priceEl.value);
+          if (!title) {
+            msgEl.textContent = bn ? "আইটেমের নাম লিখুন।" : "Please enter item title.";
+            return;
+          }
+          if (!price || price <= 0) {
+            msgEl.textContent = bn ? "সঠিক দাম লিখুন।" : "Please enter a valid price.";
+            return;
+          }
+
+          const urlImg = imgEl.value.trim();
+          const combinedImages = newItemUploadedImages.slice();
+          if (urlImg && !combinedImages.includes(urlImg)) {
+            combinedImages.push(urlImg);
+          }
+
+          const newId = String(Date.now());
+          state.items.unshift({
+            id: newId,
+            title,
+            desc: descEl.value.trim(),
+            category: catEl.value,
+            price,
+            stock: stockEl.value,
+            images: combinedImages,
+            img: combinedImages[0] || ""
+          });
+          cardSlideIndex[newId] = 0;
+
+          saveItems();
+          titleEl.value = "";
+          descEl.value = "";
+          priceEl.value = "";
+          imgEl.value = "";
+          newItemUploadedImages = [];
+          newItemFileInput.value = "";
+          renderNewItemPreviewStrip();
+          msgEl.textContent = bn ? "নতুন আইটেম যোগ হয়েছে!" : "New item added!";
+          renderCatalog();
+        });
+
+        document.getElementById("resetCatalogBtn").addEventListener("click", () => {
+          state.items = DEFAULT_ITEMS.slice();
+          saveItems();
+          renderCatalog();
+          document.getElementById("adminMsg").textContent =
+            state.lang === "bn" ? "ডিফল্ট আইটেম রিসেট হয়েছে।" : "Default items restored.";
+        });
+
+        const demo1Input = document.getElementById("demo1FileInput");
+        const demo2Input = document.getElementById("demo2FileInput");
+        const demoStatusEl = document.getElementById("demoUploadStatusMsg");
+
+        document.getElementById("uploadDemo1Btn").addEventListener("click", () => demo1Input.click());
+        demo1Input.addEventListener("change", (e) => {
+          readImageFile(e.target.files[0], (dataUrl) => {
+            const demos = loadDemos();
+            demos.demo1 = dataUrl;
+            saveDemos(demos);
+            applyDemoImages();
+            demoStatusEl.textContent =
+              state.lang === "bn" ? "ডেমো ১ ছবি আপডেট হয়েছে!" : "Demo 1 image updated!";
+          });
+        });
+
+        document.getElementById("resetDemo1Btn").addEventListener("click", () => {
+          const demos = loadDemos();
+          demos.demo1 = "";
+          saveDemos(demos);
+          applyDemoImages();
+          demoStatusEl.textContent =
+            state.lang === "bn" ? "ডেমো ১ ছবি রিসেট হয়েছে।" : "Demo 1 image reset.";
+        });
+
+        document.getElementById("uploadDemo2Btn").addEventListener("click", () => demo2Input.click());
+        demo2Input.addEventListener("change", (e) => {
+          readImageFile(e.target.files[0], (dataUrl) => {
+            const demos = loadDemos();
+            demos.demo2 = dataUrl;
+            saveDemos(demos);
+            applyDemoImages();
+            demoStatusEl.textContent =
+              state.lang === "bn" ? "ডেমো ২ ছবি আপডেট হয়েছে!" : "Demo 2 image updated!";
+          });
+        });
+
+        document.getElementById("resetDemo2Btn").addEventListener("click", () => {
+          const demos = loadDemos();
+          demos.demo2 = "";
+          saveDemos(demos);
+          applyDemoImages();
+          demoStatusEl.textContent =
+            state.lang === "bn" ? "ডেমো ২ ছবি রিসেট হয়েছে।" : "Demo 2 image reset.";
+        });
+
+        document.getElementById("saveCustomTextsBtn").addEventListener("click", () => {
+          const edits = {
+            customHeading: document.getElementById("editCustomHeadingInput").value.trim(),
+            docRuleText: document.getElementById("editDocRuleTextInput").value.trim(),
+            demo1Title: document.getElementById("editDemo1TitleInput").value.trim(),
+            demo1Note: document.getElementById("editDemo1NoteInput").value.trim(),
+            demo2Title: document.getElementById("editDemo2TitleInput").value.trim(),
+            demo2Note: document.getElementById("editDemo2NoteInput").value.trim(),
+            demoRuleNote: document.getElementById("editDemoRuleNoteInput").value.trim(),
+            qrBankLabel: document.getElementById("editQrBankLabelInput").value.trim(),
+            qrDetails: document.getElementById("editQrDetailsInput").value.trim()
+          };
+          saveCustomEdits(edits);
+          applyLanguage();
+          document.getElementById("customTextsStatusMsg").textContent =
+            state.lang === "bn" ? "সেকশন এডিট সেভ হয়েছে!" : "Section edits saved!";
+        });
+
+        document.getElementById("resetCustomTextsBtn").addEventListener("click", () => {
+          try {
+            localStorage.removeItem(KEYS.CUSTOM_EDITS);
+          } catch (err) {}
+          applyLanguage();
+          document.getElementById("customTextsStatusMsg").textContent =
+            state.lang === "bn" ? "ডিফল্ট টেক্সট রিসেট হয়েছে।" : "Default section texts restored.";
+        });
+
+        const coverInput = document.getElementById("coverFileInput");
+        const mediaStatusEl = document.getElementById("mediaUploadStatusMsg");
+        const triggerCoverUpload = () => {
+          coverInput.value = "";
+          if (typeof coverInput.showPicker === "function") {
+            try {
+              coverInput.showPicker();
+              return;
+            } catch (err) {}
+          }
+          coverInput.click();
+        };
+        document.getElementById("editCoverBtn").addEventListener("click", triggerCoverUpload);
+        document.getElementById("coverCardUploadBtn").addEventListener("click", triggerCoverUpload);
+        coverInput.addEventListener("change", (e) => {
+          const selectedFile = e.target.files && e.target.files[0];
+          if (!selectedFile) return;
+          readImageFile(selectedFile, (dataUrl) => {
+            const saved = persistMediaKey(KEYS.COVER, dataUrl);
+            const img = document.getElementById("coverImagePreview");
+            img.src = dataUrl;
+            img.classList.remove("hidden");
+            coverInput.value = "";
+            mediaStatusEl.textContent = saved
+              ? (state.lang === "bn" ? "✓ কভার ছবি সেভ হয়েছে!" : "✓ Cover photo saved!")
+              : (state.lang === "bn" ? "⚠ ছবির সাইজ বড় হওয়ায় স্থায়ী সেভ হতে সমস্যা হতে পারে।" : "⚠ Image size is large for browser storage.");
+          });
+        });
+
+        document.getElementById("resetCoverBtn").addEventListener("click", () => {
+          try {
+            localStorage.removeItem(KEYS.COVER);
+          } catch (err) {}
+          const img = document.getElementById("coverImagePreview");
+          img.src = "";
+          img.classList.add("hidden");
+          mediaStatusEl.textContent = state.lang === "bn" ? "কভার ছবি রিসেট হয়েছে।" : "Cover photo reset.";
+        });
+
+        const logoInput = document.getElementById("footerLogoInput");
+        const triggerLogoUpload = () => {
+          logoInput.value = "";
+          logoInput.click();
+        };
+        document.getElementById("editBadgeBtn").addEventListener("click", triggerLogoUpload);
+        document.getElementById("profileBadgeBox").addEventListener("click", () => {
+          if (state.adminAuthenticated && state.adminOpen) triggerLogoUpload();
+        });
+        document.getElementById("footerLogoCircle").addEventListener("click", () => {
+          if (state.adminAuthenticated && state.adminOpen) triggerLogoUpload();
+        });
+        logoInput.addEventListener("change", (e) => {
+          const selectedFile = e.target.files && e.target.files[0];
+          if (!selectedFile) return;
+          readImageFile(selectedFile, (dataUrl) => {
+            const saved = persistMediaKey(KEYS.LOGO, dataUrl);
+            const bImg = document.getElementById("profileBadgeImg");
+            const bDef = document.getElementById("profileBadgeDefault");
+            bImg.src = dataUrl;
+            bImg.classList.remove("hidden");
+            bDef.classList.add("hidden");
+
+            const fImg = document.getElementById("footerLogoImg");
+            const fTxt = document.getElementById("footerLogoText");
+            fImg.src = dataUrl;
+            fImg.classList.remove("hidden");
+            fTxt.classList.add("hidden");
+            logoInput.value = "";
+            mediaStatusEl.textContent = saved
+              ? (state.lang === "bn" ? "✓ লোগো (উপর ও ফুটার) সেভ হয়েছে!" : "✓ Logo saved for header & footer!")
+              : (state.lang === "bn" ? "⚠ ছবির সাইজ বড় হওয়ায় স্থায়ী সেভ হতে সমস্যা হতে পারে।" : "⚠ Image size is large for browser storage.");
+          });
+        });
+
+        document.getElementById("footerResetLogoBtn").addEventListener("click", () => {
+          try {
+            localStorage.removeItem(KEYS.LOGO);
+          } catch (err) {}
+          const bImg = document.getElementById("profileBadgeImg");
+          const bDef = document.getElementById("profileBadgeDefault");
+          bImg.src = "";
+          bImg.classList.add("hidden");
+          bDef.classList.remove("hidden");
+
+          const fImg = document.getElementById("footerLogoImg");
+          const fTxt = document.getElementById("footerLogoText");
+          fImg.src = "";
+          fImg.classList.add("hidden");
+          fTxt.classList.remove("hidden");
+          mediaStatusEl.textContent = state.lang === "bn" ? "লোগো রিসেট হয়েছে।" : "Logo reset.";
+        });
+
+        const qrInput = document.getElementById("qrFileInput");
+        const triggerQrUpload = () => {
+          qrInput.value = "";
+          if (typeof qrInput.showPicker === "function") {
+            try {
+              qrInput.showPicker();
+              return;
+            } catch (err) {}
+          }
+          qrInput.click();
+        };
+        document.getElementById("uploadQrBtn").addEventListener("click", triggerQrUpload);
+        document.getElementById("qrCardUploadBtn").addEventListener("click", triggerQrUpload);
+        const handleQrResetClick = () => {
+          try {
+            localStorage.removeItem(KEYS.QR);
+          } catch (err) {}
+          const qImg = document.getElementById("uploadedQrImg");
+          const qSvg = document.getElementById("defaultQrSvg");
+          qImg.src = "";
+          qImg.classList.add("hidden");
+          qSvg.classList.remove("hidden");
+          document.getElementById("qrStatusMsg").textContent =
+            state.lang === "bn" ? "ডিফল্ট QR রিসেট হয়েছে।" : "Default QR restored.";
+        };
+
+        qrInput.addEventListener("change", (e) => {
+          const selectedQr = e.target.files && e.target.files[0];
+          if (!selectedQr) return;
+          readImageFile(selectedQr, (dataUrl) => {
+            try {
+              localStorage.setItem(KEYS.QR, dataUrl);
+            } catch (err) {}
+            const qImg = document.getElementById("uploadedQrImg");
+            const qSvg = document.getElementById("defaultQrSvg");
+            qImg.src = dataUrl;
+            qImg.classList.remove("hidden");
+            qSvg.classList.add("hidden");
+            qrInput.value = "";
+            document.getElementById("qrStatusMsg").textContent =
+              state.lang === "bn" ? "নতুন বাংলা QR আপলোড হয়েছে!" : "New Bangla QR uploaded!";
+          });
+        });
+
+        document.getElementById("resetQrBtn").addEventListener("click", handleQrResetClick);
+        document.getElementById("qrCardResetBtn").addEventListener("click", handleQrResetClick);
+
+        const tabQrBtn = document.getElementById("tabBanglaQrBtn");
+        const tabPayBtn = document.getElementById("tabPaymentOptionBtn");
+        const qrView = document.getElementById("banglaQrView");
+        const payView = document.getElementById("paymentOptionView");
+        const paySelect = document.getElementById("paymentMethodSelect");
+
+        const setPaymentMode = (mode) => {
+          const isPay = mode === "pay";
+          qrView.classList.toggle("hidden", isPay);
+          payView.classList.toggle("hidden", !isPay);
+
+          if (isPay) {
+            tabPayBtn.className = "rounded-xl bg-[#F59E0B] px-3 py-2 text-xs font-black text-[#1E1B18] shadow-2xs transition";
+            tabQrBtn.className = "rounded-xl border border-[#F59E0B]/60 bg-white px-3 py-2 text-xs font-black text-[#1E1B18] transition hover:bg-[#FFEDD5]";
+            paySelect.value = "bKash";
+          } else {
+            tabQrBtn.className = "rounded-xl bg-[#F59E0B] px-3 py-2 text-xs font-black text-[#1E1B18] shadow-2xs transition";
+            tabPayBtn.className = "rounded-xl border border-[#F59E0B]/60 bg-white px-3 py-2 text-xs font-black text-[#1E1B18] transition hover:bg-[#FFEDD5]";
+            paySelect.value = "Bangla QR";
+          }
+        };
+
+        tabQrBtn.addEventListener("click", () => setPaymentMode("qr"));
+        tabPayBtn.addEventListener("click", () => setPaymentMode("pay"));
+        paySelect.addEventListener("change", (e) => {
+          setPaymentMode(e.target.value === "bKash" ? "pay" : "qr");
+        });
+
+        document.getElementById("copyPaymentNumBtn").addEventListener("click", () => {
+          const numText = "01344151460";
+          const statusEl = document.getElementById("copyPaymentStatus");
+          const bn = state.lang === "bn";
+          try {
+            const tempInput = document.createElement("input");
+            tempInput.value = numText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+            statusEl.textContent = bn ? "✓ নম্বর কপি হয়েছে: 01344151460" : "✓ Copied: 01344151460";
+          } catch (err) {
+            statusEl.textContent = bn ? "নম্বর: 01344151460" : "Number: 01344151460";
+          }
+        });
+
+        const designInput = document.getElementById("designFileInput");
+        const designNameEl = document.getElementById("designFileName");
+        document.getElementById("chooseDesignFileBtn").addEventListener("click", () => {
+          designInput.click();
+        });
+        designInput.addEventListener("change", () => {
+          const f = designInput.files && designInput.files[0];
+          const bn = state.lang === "bn";
+          if (f) {
+            designNameEl.textContent = f.name;
+            designNameEl.setAttribute("data-no-file", "false");
+          } else {
+            designNameEl.textContent = bn ? "কোনো ফাইল সিলেক্ট করা হয়নি" : "No file chosen";
+            designNameEl.setAttribute("data-no-file", "true");
+          }
+        });
+
+        document.getElementById("sendDesignWhatsappBtn").addEventListener("click", () => {
+          const phoneModel = document.getElementById("phoneModelInput").value.trim();
+          const checked = document.getElementById("docRuleCheckbox").checked;
+          const fileName = designInput.files && designInput.files[0] ? designInput.files[0].name : "";
+          const statusEl = document.getElementById("submissionStatusMsg");
+          const bn = state.lang === "bn";
+
+          if (!phoneModel) {
+            statusEl.textContent = bn ? "অনুগ্রহ করে ফোনের মডেল লিখুন।" : "Please enter your phone model.";
+            return;
+          }
+          if (!fileName) {
+            statusEl.textContent = bn ? "অনুগ্রহ করে ডিজাইন/ছবি ফাইল সিলেক্ট করুন।" : "Please choose a design/image file first.";
+            return;
+          }
+          if (!checked) {
+            statusEl.textContent = bn
+              ? "অনুগ্রহ করে Document হিসেবে পাঠানোর শর্তে টিক দিন।"
+              : "Please check the mandatory Document rule checkbox.";
+            return;
+          }
+
+          statusEl.textContent = bn
+            ? "WhatsApp খুলছে—অনুগ্রহ করে Attach (📎) → Document সিলেক্ট করে ফাইলটি পাঠান।"
+            : "Opening WhatsApp—please attach the file via Attach (📎) → Document.";
+
+          const text = encodeURIComponent(
+            `Assalamu Alaikum RAKIB GADGET HOUSE (RGH),\nCustom Sticker Print Request:\n• Phone Model: ${phoneModel}\n• Selected File: ${fileName}\n• Sending via WhatsApp Attach (📎) -> Document`
+          );
+          window.open(`https://wa.me/8801344151460?text=${text}`, "_blank", "noopener");
+        });
+
+        document.getElementById("confirmOrderWhatsappBtn").addEventListener("click", () => {
+          const method = document.getElementById("paymentMethodSelect").value;
+          const trx = document.getElementById("trxIdInput").value.trim();
+          const text = encodeURIComponent(
+            `Assalamu Alaikum RAKIB GADGET HOUSE (RGH),\nOrder Payment Confirmation:\n• Payment Method: ${method}\n• TrxID / Last 4 Digits: ${trx || "Not provided"}`
+          );
+          window.open(`https://wa.me/8801344151460?text=${text}`, "_blank", "noopener");
+        });
+      }
+
+      bindEvents();
+      applySavedMedia();
+      applyLanguage();
+    })();
+  </script>
+</body>
+</html>
