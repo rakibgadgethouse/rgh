@@ -177,10 +177,43 @@
             placeholder="Item title..."
             class="rounded-xl border border-[#F59E0B]/70 bg-white px-3.5 py-2 text-xs font-medium text-[#1E1B18] placeholder-[#9A8F82] focus:border-[#F59E0B] focus:outline-none sm:text-sm"
           />
-          <select
-            id="newItemCategory"
-            class="rounded-xl border border-[#F59E0B]/70 bg-white px-3.5 py-2 text-xs font-bold text-[#1E1B18] focus:border-[#F59E0B] focus:outline-none sm:text-sm"
-          ></select>
+          <div class="flex items-center gap-1.5">
+            <select
+              id="newItemCategory"
+              class="min-w-0 flex-1 rounded-xl border border-[#F59E0B]/70 bg-white px-3.5 py-2 text-xs font-bold text-[#1E1B18] focus:border-[#F59E0B] focus:outline-none sm:text-sm"
+            ></select>
+            <button
+              id="addCustomCategoryBtn"
+              type="button"
+              title="Add new category"
+              aria-label="Add new category"
+              class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#F59E0B] bg-[#FFEDD5] text-base font-black text-[#1E1B18] transition hover:bg-[#F59E0B] hover:text-[#1E1B18] sm:h-[38px] sm:w-[38px]"
+            >
+              +
+            </button>
+          </div>
+          <div id="customCategoryBox" class="hidden sm:col-span-2 flex items-center gap-2 rounded-xl border border-[#F59E0B]/70 bg-[#FFF8F1] p-2">
+            <input
+              id="customCategoryInput"
+              type="text"
+              placeholder="New category name (e.g., Glass)..."
+              class="min-w-0 flex-1 rounded-lg border border-[#F59E0B]/70 bg-white px-3 py-1.5 text-xs font-medium text-[#1E1B18] placeholder-[#9A8F82] focus:border-[#F59E0B] focus:outline-none sm:text-sm"
+            />
+            <button
+              id="confirmCustomCategoryBtn"
+              type="button"
+              class="rounded-lg bg-[#F59E0B] px-3 py-1.5 text-xs font-black text-[#1E1B18] transition hover:bg-[#EA580C] hover:text-white"
+            >
+              Add
+            </button>
+            <button
+              id="cancelCustomCategoryBtn"
+              type="button"
+              class="rounded-lg border border-[#F59E0B]/70 bg-white px-2.5 py-1.5 text-xs font-bold text-[#4A443C] hover:bg-[#FFEDD5]"
+            >
+              ✕
+            </button>
+          </div>
           <input
             id="newItemDesc"
             type="text"
@@ -238,177 +271,6 @@
             + Add Item
           </button>
           <span id="adminMsg" class="text-xs font-bold text-[#EA580C]"></span>
-        </div>
-
-        <!-- Demo 1 & Demo 2 Image Upload Controls -->
-        <div class="mt-4 rounded-2xl border border-[#F59E0B]/50 bg-[#FFFDF9] p-3.5">
-          <p id="adminDemoHeading" class="text-xs font-black text-[#1E1B18]">Demo 1 &amp; Demo 2 Custom Images (Admin Only)</p>
-          <div class="mt-2.5 grid grid-cols-1 gap-2 sm:grid-cols-2">
-            <div class="flex flex-wrap items-center gap-1.5 rounded-xl border border-[#F59E0B]/40 bg-[#FFF8F1] p-2">
-              <button
-                id="uploadDemo1Btn"
-                type="button"
-                class="rounded-lg border border-[#F59E0B] bg-[#FFEDD5] px-2.5 py-1.5 text-xs font-extrabold text-black transition hover:bg-[#F59E0B]"
-              >
-                ↑ Demo 1 Image
-              </button>
-              <button
-                id="resetDemo1Btn"
-                type="button"
-                class="rounded-lg border border-[#F59E0B]/60 bg-white px-2.5 py-1.5 text-xs font-bold text-[#3B332B] hover:bg-[#FFEDD5]"
-              >
-                Reset 1
-              </button>
-              <input id="demo1FileInput" type="file" accept="image/*" class="hidden" />
-            </div>
-
-            <div class="flex flex-wrap items-center gap-1.5 rounded-xl border border-[#F59E0B]/40 bg-[#FFF8F1] p-2">
-              <button
-                id="uploadDemo2Btn"
-                type="button"
-                class="rounded-lg border border-[#F59E0B] bg-[#FFEDD5] px-2.5 py-1.5 text-xs font-extrabold text-black transition hover:bg-[#F59E0B]"
-              >
-                ↑ Demo 2 Image
-              </button>
-              <button
-                id="resetDemo2Btn"
-                type="button"
-                class="rounded-lg border border-[#F59E0B]/60 bg-white px-2.5 py-1.5 text-xs font-bold text-[#3B332B] hover:bg-[#FFEDD5]"
-              >
-                Reset 2
-              </button>
-              <input id="demo2FileInput" type="file" accept="image/*" class="hidden" />
-            </div>
-          </div>
-          <p id="demoUploadStatusMsg" class="mt-2 text-xs font-bold text-[#EA580C]"></p>
-        </div>
-
-        <!-- Editable Customize Sticker Print, Demo Notes & Bangla QR Details (Admin Only) -->
-        <div class="mt-4 rounded-2xl border border-[#F59E0B]/50 bg-[#FFFDF9] p-3.5 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <p id="adminCustomEditorHeading" class="text-xs font-black text-[#1E1B18]">
-              Edit Customize Sticker Print, Demo Labels &amp; Bangla QR Details (Admin Only)
-            </p>
-            <button
-              id="resetCustomTextsBtn"
-              type="button"
-              class="rounded-lg border border-[#F59E0B]/70 bg-white px-2.5 py-1 text-[11px] font-bold text-[#9A3412] hover:bg-[#FFEDD5]"
-            >
-              Reset Section Texts
-            </button>
-          </div>
-
-          <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
-            <div>
-              <label for="editCustomHeadingInput" class="mb-1 block text-[11px] font-extrabold text-[#4A443C]">
-                Customize Sticker Heading
-              </label>
-              <input
-                id="editCustomHeadingInput"
-                type="text"
-                class="w-full rounded-xl border border-[#F59E0B]/70 bg-white px-3 py-1.5 text-xs font-medium text-[#1E1B18]"
-              />
-            </div>
-
-            <div>
-              <label for="editDocRuleTextInput" class="mb-1 block text-[11px] font-extrabold text-[#4A443C]">
-                Mandatory Document Checkbox Text
-              </label>
-              <input
-                id="editDocRuleTextInput"
-                type="text"
-                class="w-full rounded-xl border border-[#F59E0B]/70 bg-white px-3 py-1.5 text-xs font-medium text-[#1E1B18]"
-              />
-            </div>
-
-            <div>
-              <label for="editDemo1TitleInput" class="mb-1 block text-[11px] font-extrabold text-[#4A443C]">
-                Demo 1 Top Label
-              </label>
-              <input
-                id="editDemo1TitleInput"
-                type="text"
-                class="w-full rounded-xl border border-[#F59E0B]/70 bg-white px-3 py-1.5 text-xs font-medium text-[#1E1B18]"
-              />
-            </div>
-
-            <div>
-              <label for="editDemo1NoteInput" class="mb-1 block text-[11px] font-extrabold text-[#4A443C]">
-                Demo 1 Sub Note
-              </label>
-              <input
-                id="editDemo1NoteInput"
-                type="text"
-                class="w-full rounded-xl border border-[#F59E0B]/70 bg-white px-3 py-1.5 text-xs font-medium text-[#1E1B18]"
-              />
-            </div>
-
-            <div>
-              <label for="editDemo2TitleInput" class="mb-1 block text-[11px] font-extrabold text-[#4A443C]">
-                Demo 2 Top Label
-              </label>
-              <input
-                id="editDemo2TitleInput"
-                type="text"
-                class="w-full rounded-xl border border-[#F59E0B]/70 bg-white px-3 py-1.5 text-xs font-medium text-[#1E1B18]"
-              />
-            </div>
-
-            <div>
-              <label for="editDemo2NoteInput" class="mb-1 block text-[11px] font-extrabold text-[#4A443C]">
-                Demo 2 Sub Note
-              </label>
-              <input
-                id="editDemo2NoteInput"
-                type="text"
-                class="w-full rounded-xl border border-[#F59E0B]/70 bg-white px-3 py-1.5 text-xs font-medium text-[#1E1B18]"
-              />
-            </div>
-
-            <div class="sm:col-span-2">
-              <label for="editDemoRuleNoteInput" class="mb-1 block text-[11px] font-extrabold text-[#4A443C]">
-                Demo / Sticker Extra Note
-              </label>
-              <input
-                id="editDemoRuleNoteInput"
-                type="text"
-                class="w-full rounded-xl border border-[#F59E0B]/70 bg-white px-3 py-1.5 text-xs font-medium text-[#1E1B18]"
-              />
-            </div>
-
-            <div>
-              <label for="editQrBankLabelInput" class="mb-1 block text-[11px] font-extrabold text-[#4A443C]">
-                Bangla QR Bank Badge
-              </label>
-              <input
-                id="editQrBankLabelInput"
-                type="text"
-                class="w-full rounded-xl border border-[#F59E0B]/70 bg-white px-3 py-1.5 text-xs font-medium text-[#1E1B18]"
-              />
-            </div>
-
-            <div>
-              <label for="editQrDetailsInput" class="mb-1 block text-[11px] font-extrabold text-[#4A443C]">
-                Bangla QR Bank &amp; Merchant Line
-              </label>
-              <input
-                id="editQrDetailsInput"
-                type="text"
-                class="w-full rounded-xl border border-[#F59E0B]/70 bg-white px-3 py-1.5 text-xs font-medium text-[#1E1B18]"
-              />
-            </div>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-2.5">
-            <button
-              id="saveCustomTextsBtn"
-              type="button"
-              class="rounded-xl bg-[#F59E0B] px-4 py-1.5 text-xs font-black text-[#1E1B18] transition hover:bg-[#FFEDD5] hover:text-[#EA580C]"
-            >
-              Save Section Edits
-            </button>
-            <span id="customTextsStatusMsg" class="text-xs font-bold text-[#EA580C]"></span>
-          </div>
         </div>
 
         <!-- Store Media & QR Upload Controls -->
@@ -592,6 +454,49 @@
           </div>
         </div>
 
+        <!-- Demo 1 & Demo 2 Image Upload Controls (Under Demo Cards) -->
+        <div id="adminDemoInlineBox" class="hidden mt-3.5 rounded-2xl border border-[#F59E0B]/60 bg-white p-3.5">
+          <p id="adminDemoHeading" class="text-xs font-black text-[#1E1B18]">Demo 1 &amp; Demo 2 Custom Images (Admin Only)</p>
+          <div class="mt-2.5 grid grid-cols-1 gap-2 sm:grid-cols-2">
+            <div class="flex flex-wrap items-center gap-1.5 rounded-xl border border-[#F59E0B]/40 bg-[#FFF8F1] p-2">
+              <button
+                id="uploadDemo1Btn"
+                type="button"
+                class="rounded-lg border border-[#F59E0B] bg-[#FFEDD5] px-2.5 py-1.5 text-xs font-extrabold text-black transition hover:bg-[#F59E0B]"
+              >
+                ↑ Demo 1 Image
+              </button>
+              <button
+                id="resetDemo1Btn"
+                type="button"
+                class="rounded-lg border border-[#F59E0B]/60 bg-white px-2.5 py-1.5 text-xs font-bold text-[#3B332B] hover:bg-[#FFEDD5]"
+              >
+                Reset 1
+              </button>
+              <input id="demo1FileInput" type="file" accept="image/*" class="hidden" />
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1.5 rounded-xl border border-[#F59E0B]/40 bg-[#FFF8F1] p-2">
+              <button
+                id="uploadDemo2Btn"
+                type="button"
+                class="rounded-lg border border-[#F59E0B] bg-[#FFEDD5] px-2.5 py-1.5 text-xs font-extrabold text-black transition hover:bg-[#F59E0B]"
+              >
+                ↑ Demo 2 Image
+              </button>
+              <button
+                id="resetDemo2Btn"
+                type="button"
+                class="rounded-lg border border-[#F59E0B]/60 bg-white px-2.5 py-1.5 text-xs font-bold text-[#3B332B] hover:bg-[#FFEDD5]"
+              >
+                Reset 2
+              </button>
+              <input id="demo2FileInput" type="file" accept="image/*" class="hidden" />
+            </div>
+          </div>
+          <p id="demoUploadStatusMsg" class="mt-2 text-xs font-bold text-[#EA580C]"></p>
+        </div>
+
         <div class="mt-3 rounded-xl border-l-4 border-l-[#F59E0B] bg-[#FFEDD5] p-3 text-xs leading-relaxed text-[#2C241E]">
           <p id="rulesHeading" class="font-black text-[#1E1B18]">Size &amp; Mandatory Rules (*):</p>
           <ul class="mt-1.5 list-disc space-y-1 pl-4">
@@ -660,6 +565,112 @@
         </button>
 
         <p id="submissionStatusMsg" class="text-xs font-bold text-[#EA580C]"></p>
+      </div>
+
+      <!-- Editable Customize Sticker Print & Demo Notes (Admin Only, Under Customize Section) -->
+      <div id="adminStickerEditorInlineBox" class="hidden mt-4 rounded-2xl border border-[#F59E0B]/60 bg-[#FFF8F1] p-3.5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <p id="adminCustomEditorHeading" class="text-xs font-black text-[#1E1B18]">
+            Edit Customize Sticker Print &amp; Demo Labels (Admin Only)
+          </p>
+          <button
+            id="resetCustomTextsBtn"
+            type="button"
+            class="rounded-lg border border-[#F59E0B]/70 bg-white px-2.5 py-1 text-[11px] font-bold text-[#9A3412] hover:bg-[#FFEDD5]"
+          >
+            Reset Section Texts
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+          <div>
+            <label for="editCustomHeadingInput" class="mb-1 block text-[11px] font-extrabold text-[#4A443C]">
+              Customize Sticker Heading
+            </label>
+            <input
+              id="editCustomHeadingInput"
+              type="text"
+              class="w-full rounded-xl border border-[#F59E0B]/70 bg-white px-3 py-1.5 text-xs font-medium text-[#1E1B18]"
+            />
+          </div>
+
+          <div>
+            <label for="editDocRuleTextInput" class="mb-1 block text-[11px] font-extrabold text-[#4A443C]">
+              Mandatory Document Checkbox Text
+            </label>
+            <input
+              id="editDocRuleTextInput"
+              type="text"
+              class="w-full rounded-xl border border-[#F59E0B]/70 bg-white px-3 py-1.5 text-xs font-medium text-[#1E1B18]"
+            />
+          </div>
+
+          <div>
+            <label for="editDemo1TitleInput" class="mb-1 block text-[11px] font-extrabold text-[#4A443C]">
+              Demo 1 Top Label
+            </label>
+            <input
+              id="editDemo1TitleInput"
+              type="text"
+              class="w-full rounded-xl border border-[#F59E0B]/70 bg-white px-3 py-1.5 text-xs font-medium text-[#1E1B18]"
+            />
+          </div>
+
+          <div>
+            <label for="editDemo1NoteInput" class="mb-1 block text-[11px] font-extrabold text-[#4A443C]">
+              Demo 1 Sub Note
+            </label>
+            <input
+              id="editDemo1NoteInput"
+              type="text"
+              class="w-full rounded-xl border border-[#F59E0B]/70 bg-white px-3 py-1.5 text-xs font-medium text-[#1E1B18]"
+            />
+          </div>
+
+          <div>
+            <label for="editDemo2TitleInput" class="mb-1 block text-[11px] font-extrabold text-[#4A443C]">
+              Demo 2 Top Label
+            </label>
+            <input
+              id="editDemo2TitleInput"
+              type="text"
+              class="w-full rounded-xl border border-[#F59E0B]/70 bg-white px-3 py-1.5 text-xs font-medium text-[#1E1B18]"
+            />
+          </div>
+
+          <div>
+            <label for="editDemo2NoteInput" class="mb-1 block text-[11px] font-extrabold text-[#4A443C]">
+              Demo 2 Sub Note
+            </label>
+            <input
+              id="editDemo2NoteInput"
+              type="text"
+              class="w-full rounded-xl border border-[#F59E0B]/70 bg-white px-3 py-1.5 text-xs font-medium text-[#1E1B18]"
+            />
+          </div>
+
+          <div class="sm:col-span-2">
+            <label for="editDemoRuleNoteInput" class="mb-1 block text-[11px] font-extrabold text-[#4A443C]">
+              Demo / Sticker Extra Note
+            </label>
+            <input
+              id="editDemoRuleNoteInput"
+              type="text"
+              class="w-full rounded-xl border border-[#F59E0B]/70 bg-white px-3 py-1.5 text-xs font-medium text-[#1E1B18]"
+            />
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button
+            id="saveCustomTextsBtn"
+            type="button"
+            class="rounded-xl bg-[#F59E0B] px-4 py-1.5 text-xs font-black text-[#1E1B18] transition hover:bg-[#FFEDD5] hover:text-[#EA580C]"
+          >
+            Save Section Edits
+          </button>
+          <span id="customTextsStatusMsg" class="text-xs font-bold text-[#EA580C]"></span>
+        </div>
       </div>
     </section>
 
@@ -751,6 +762,45 @@
         <input id="qrFileInput" type="file" accept="image/*" class="sr-only" />
       </div>
 
+      <!-- Editable Bangla QR Details (Admin Only, Under Bangla QR Card) -->
+      <div id="adminQrDetailsInlineBox" class="hidden mt-3 rounded-2xl border border-[#F59E0B]/60 bg-[#FFF8F1] p-3.5 space-y-2.5">
+        <p id="adminQrEditorHeading" class="text-xs font-black text-[#1E1B18]">
+          Edit Bangla QR Details (Admin Only)
+        </p>
+        <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+          <div>
+            <label for="editQrBankLabelInput" class="mb-1 block text-[11px] font-extrabold text-[#4A443C]">
+              Bangla QR Bank Badge
+            </label>
+            <input
+              id="editQrBankLabelInput"
+              type="text"
+              class="w-full rounded-xl border border-[#F59E0B]/70 bg-white px-3 py-1.5 text-xs font-medium text-[#1E1B18]"
+            />
+          </div>
+          <div>
+            <label for="editQrDetailsInput" class="mb-1 block text-[11px] font-extrabold text-[#4A443C]">
+              Bangla QR Bank &amp; Merchant Line
+            </label>
+            <input
+              id="editQrDetailsInput"
+              type="text"
+              class="w-full rounded-xl border border-[#F59E0B]/70 bg-white px-3 py-1.5 text-xs font-medium text-[#1E1B18]"
+            />
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button
+            id="saveQrDetailsBtn"
+            type="button"
+            class="rounded-xl bg-[#F59E0B] px-4 py-1.5 text-xs font-black text-[#1E1B18] transition hover:bg-[#FFEDD5] hover:text-[#EA580C]"
+          >
+            Save QR Details
+          </button>
+          <span id="qrDetailsStatusMsg" class="text-xs font-bold text-[#EA580C]"></span>
+        </div>
+      </div>
+
       <!-- Payment Option View -->
       <div id="paymentOptionView" class="mt-3 hidden rounded-2xl border border-[#F59E0B]/60 bg-[#FFF8F1] p-4 space-y-2.5">
         <p id="paymentOptionHeading" class="text-xs font-black uppercase tracking-wide text-[#9A3412]">
@@ -782,6 +832,7 @@
         >
           <option id="optPayQr" value="Bangla QR">Bangla QR</option>
           <option id="optPayBkash" value="bKash">bKash</option>
+          <option id="optPayCash" value="Cash on Delivery">Cash on Delivery</option>
         </select>
 
         <input
@@ -910,12 +961,14 @@
         CUSTOM_EDITS: "rgh_custom_edits_v4"
       };
 
+      const CUSTOM_CATS_KEY = "rgh_custom_categories_v4";
+
       const ADMIN_CREDENTIALS = {
         id: "rakibbd795@gmail.com",
         pass: "Rakib9890@"
       };
 
-      const CATEGORIES = [
+      const BASE_CATEGORIES = [
         "ALL",
         "Motorcycle",
         "Anime",
@@ -926,6 +979,32 @@
         "Leather Sticker",
         "Accessories"
       ];
+
+      function loadCustomCategories() {
+        try {
+          const raw = localStorage.getItem(CUSTOM_CATS_KEY);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed.filter((c) => typeof c === "string" && c.trim()) : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveCustomCategories(cats) {
+        try {
+          localStorage.setItem(CUSTOM_CATS_KEY, JSON.stringify(cats));
+        } catch (e) {}
+      }
+
+      function getAllCategories() {
+        const customCats = loadCustomCategories();
+        const combined = BASE_CATEGORIES.slice();
+        customCats.forEach((cat) => {
+          if (!combined.includes(cat)) combined.push(cat);
+        });
+        return combined;
+      }
 
       const CAT_LABELS = {
         en: {
@@ -1294,16 +1373,19 @@
         }
       }
 
-      function initCategorySelect() {
+      function initCategorySelect(selectedCat) {
         const sel = document.getElementById("newItemCategory");
-        sel.innerHTML = CATEGORIES.filter((c) => c !== "ALL")
-          .map((c) => `<option value="${c}">${getLocalizedCategory(c)}</option>`)
+        const allCats = getAllCategories().filter((c) => c !== "ALL");
+        const prevVal = selectedCat || sel.value;
+        sel.innerHTML = allCats
+          .map((c) => `<option value="${c}" ${c === prevVal ? "selected" : ""}>${getLocalizedCategory(c)}</option>`)
           .join("");
       }
 
       function renderCategoryPills() {
         const wrap = document.getElementById("categoryPills");
-        wrap.innerHTML = CATEGORIES.map((cat) => {
+        const allCats = getAllCategories();
+        wrap.innerHTML = allCats.map((cat) => {
           const active = state.category === cat;
           const label = getLocalizedCategory(cat);
           return `
@@ -1424,7 +1506,7 @@
 
             const isPolySector = /poly|পলি/i.test(`${item.title} ${displayTitle} ${item.desc || ""} ${displayDesc}`);
 
-            const sizeBadgeText = isCameraLensBox
+            const autoSizeBadgeText = isCameraLensBox
               ? (bn ? "ক্যামেরা লেন্স রিং" : "Camera Lens Ring")
               : isLaptopSector && isPolySector
                 ? (bn ? "ল্যাপটপ পলি: ১৬ ইঞ্চি / ২০ ইঞ্চি" : "Laptop Poly: 16 Inch / 20 Inch")
@@ -1434,7 +1516,35 @@
                     ? (bn ? "সাইজ: ৮″ × ৫″" : "Size: 8″ × 5″")
                     : "";
 
-            const useStandaloneBox = isLaptopSector || isStickerSector || isCameraLensBox;
+            const sizeBadgeText =
+              typeof item.sizeBadge === "string" && item.sizeBadge.trim()
+                ? item.sizeBadge.trim()
+                : autoSizeBadgeText;
+
+            const customBoxSize = item.boxSize || "AUTO";
+            const customBoxWidth = typeof item.boxWidth === "string" ? item.boxWidth.trim() : "";
+            const customBoxHeight = typeof item.boxHeight === "string" ? item.boxHeight.trim() : "";
+            const hasCustomDims = customBoxSize === "CUSTOM" && (customBoxWidth || customBoxHeight);
+
+            const boxSizeClassMap = {
+              AUTO: boxAspectClass,
+              STICKER: "sticker-sector-box",
+              LAPTOP: "laptop-sector-box",
+              SQUARE: "aspect-square w-28 sm:w-32 mx-auto",
+              COMPACT: "h-24 w-24 sm:h-28 sm:w-28",
+              CUSTOM: "mx-auto max-w-full"
+            };
+            const activeBoxClass = boxSizeClassMap[customBoxSize] || boxAspectClass;
+            const useStandaloneBox =
+              customBoxSize === "STICKER" ||
+              customBoxSize === "LAPTOP" ||
+              customBoxSize === "SQUARE" ||
+              customBoxSize === "CUSTOM" ||
+              (customBoxSize === "AUTO" && (isLaptopSector || isStickerSector || isCameraLensBox));
+
+            const customBoxStyleAttr = hasCustomDims
+              ? `style="${customBoxWidth ? `width: ${customBoxWidth};` : ""} ${customBoxHeight ? `height: ${customBoxHeight};` : ""}"`
+              : "";
 
             const thumb = imgs.length
               ? `
@@ -1485,7 +1595,7 @@
               : `<div class="flex ${useStandaloneBox ? "h-full w-full" : "h-24 w-24 sm:h-28 sm:w-28"} shrink-0 items-center justify-center rounded-2xl bg-[#F59E0B] text-[#1E1B18] text-sm font-black">${item.category === "Custom Print" ? `৳${item.price}` : "RGH"}</div>`;
 
             const mediaFrame = useStandaloneBox
-              ? `<div class="${boxAspectClass} overflow-hidden rounded-2xl border border-[#F59E0B]/50 bg-[#FFF8F1] p-1">${thumb}</div>`
+              ? `<div class="${activeBoxClass} overflow-hidden rounded-2xl border border-[#F59E0B]/50 bg-[#FFF8F1] p-1" ${customBoxStyleAttr}>${thumb}</div>`
               : thumb;
 
             const galleryStrip =
@@ -1514,10 +1624,36 @@
 
             const adminControls = state.adminAuthenticated && state.adminOpen
               ? `
-              <div class="mt-3 space-y-2 border-t border-dashed border-[#F59E0B]/50 pt-3">
-                <p class="text-[11px] font-extrabold text-[#1E1B18]">${bn ? "নাম, বিবরণ, গ্যালারি ছবি, ক্যাটাগরি ও দাম এডিট করুন:" : "Edit Title, Description, Gallery Images, Category & Price:"}</p>
+                <p class="text-[11px] font-extrabold text-[#1E1B18]">${bn ? "নাম, বিবরণ, মাপের ব্যাজ ও বক্সের সাইজ, গ্যালারি ছবি, ক্যাটাগরি ও দাম এডিট করুন:" : "Edit Title, Description, Size Badge & Box Size, Gallery Images, Category & Price:"}</p>
                 <input type="text" value="${item.title}" data-edit-title="${item.id}" class="w-full rounded-xl border border-[#F59E0B]/70 bg-white px-3 py-1.5 text-xs font-medium text-[#1E1B18]" />
                 <input type="text" value="${item.desc || ""}" placeholder="${bn ? "প্রোডাক্ট বিবরণ..." : "Product description..."}" data-edit-desc="${item.id}" class="w-full rounded-xl border border-[#F59E0B]/70 bg-white px-3 py-1.5 text-xs font-medium text-[#1E1B18]" />
+                <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                  <input type="text" value="${item.sizeBadge || ""}" placeholder="${bn ? "মাপের ব্যাজ (যেমন: 8″ × 5″ বা 16 Inch)..." : "Size badge (e.g., 8″ × 5″ or 16 Inch)..."}" data-edit-size-badge="${item.id}" class="w-full rounded-xl border border-[#F59E0B]/70 bg-white px-3 py-1.5 text-xs font-medium text-[#1E1B18]" />
+                  <select data-edit-box-size="${item.id}" class="w-full rounded-xl border border-[#F59E0B]/70 bg-white px-3 py-1.5 text-xs font-bold text-[#1E1B18]">
+                    <option value="AUTO" ${customBoxSize === "AUTO" ? "selected" : ""}>${bn ? "বক্স সাইজ: অটো" : "Box Size: Auto"}</option>
+                    <option value="STICKER" ${customBoxSize === "STICKER" ? "selected" : ""}>${bn ? "বক্স সাইজ: স্টিকার (৫:৮)" : "Box Size: Sticker (5:8)"}</option>
+                    <option value="LAPTOP" ${customBoxSize === "LAPTOP" ? "selected" : ""}>${bn ? "বক্স সাইজ: ল্যাপটপ (১৭.৫×১২.৫)" : "Box Size: Laptop (17.5×12.5)"}</option>
+                    <option value="SQUARE" ${customBoxSize === "SQUARE" ? "selected" : ""}>${bn ? "বক্স সাইজ: স্কয়ার (১:১)" : "Box Size: Square (1:1)"}</option>
+                    <option value="COMPACT" ${customBoxSize === "COMPACT" ? "selected" : ""}>${bn ? "বক্স সাইজ: ছোট বক্স" : "Box Size: Compact"}</option>
+                    <option value="CUSTOM" ${customBoxSize === "CUSTOM" ? "selected" : ""}>${bn ? "বক্স সাইজ: নিজের মাপ (Custom)" : "Box Size: Custom (Own Size)"}</option>
+                  </select>
+                </div>
+                <div data-custom-dims-box="${item.id}" class="${customBoxSize === "CUSTOM" ? "grid" : "hidden"} grid-cols-2 gap-2 rounded-xl border border-[#F59E0B]/50 bg-[#FFF8F1] p-2">
+                  <input
+                    type="text"
+                    value="${item.boxWidth || ""}"
+                    placeholder="${bn ? "প্রস্থ (যেমন: 8in বা 180px)..." : "Width (e.g., 8in or 180px)..."}"
+                    data-edit-box-width="${item.id}"
+                    class="w-full rounded-lg border border-[#F59E0B]/70 bg-white px-2.5 py-1.5 text-xs font-medium text-[#1E1B18]"
+                  />
+                  <input
+                    type="text"
+                    value="${item.boxHeight || ""}"
+                    placeholder="${bn ? "উচ্চতা (যেমন: 5in বা 120px)..." : "Height (e.g., 5in or 120px)..."}"
+                    data-edit-box-height="${item.id}"
+                    class="w-full rounded-lg border border-[#F59E0B]/70 bg-white px-2.5 py-1.5 text-xs font-medium text-[#1E1B18]"
+                  />
+                </div>
                 <div class="space-y-2 rounded-xl border border-[#F59E0B]/50 bg-[#FFF8F1] p-2">
                   <div class="flex flex-wrap items-center gap-2">
                     <button type="button" data-upload-item-img="${item.id}" class="rounded-lg border border-[#F59E0B] bg-[#FFEDD5] px-2.5 py-1 text-[11px] font-extrabold text-black hover:bg-[#F59E0B]">${bn ? "+ একাধিক ছবি যুক্ত করুন" : "+ Add Image(s)"}</button>
@@ -1553,7 +1689,7 @@
                 </div>
                 <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
                   <select data-edit-cat="${item.id}" class="rounded-xl border border-[#F59E0B]/70 bg-white px-2.5 py-1.5 text-xs font-bold text-[#1E1B18]">
-                    ${CATEGORIES.filter((c) => c !== "ALL")
+                    ${getAllCategories().filter((c) => c !== "ALL")
                       .map((c) => `<option value="${c}" ${item.category === c ? "selected" : ""}>${getLocalizedCategory(c)}</option>`)
                       .join("")}
                   </select>
@@ -1730,6 +1866,10 @@
 
             const titleInput = grid.querySelector(`[data-edit-title="${id}"]`);
             const descInput = grid.querySelector(`[data-edit-desc="${id}"]`);
+            const sizeBadgeInput = grid.querySelector(`[data-edit-size-badge="${id}"]`);
+            const boxSizeSelect = grid.querySelector(`[data-edit-box-size="${id}"]`);
+            const boxWidthInput = grid.querySelector(`[data-edit-box-width="${id}"]`);
+            const boxHeightInput = grid.querySelector(`[data-edit-box-height="${id}"]`);
             const catSelect = grid.querySelector(`[data-edit-cat="${id}"]`);
             const priceInput = grid.querySelector(`[data-edit-price="${id}"]`);
             const stockSelect = grid.querySelector(`[data-edit-stock="${id}"]`);
@@ -1737,6 +1877,10 @@
 
             if (titleInput) item.title = titleInput.value.trim() || item.title;
             if (descInput) item.desc = descInput.value.trim();
+            if (sizeBadgeInput) item.sizeBadge = sizeBadgeInput.value.trim();
+            if (boxSizeSelect) item.boxSize = boxSizeSelect.value;
+            if (boxWidthInput) item.boxWidth = boxWidthInput.value.trim();
+            if (boxHeightInput) item.boxHeight = boxHeightInput.value.trim();
             if (catSelect) item.category = catSelect.value;
             if (priceInput) item.price = Number(priceInput.value || 0);
             if (stockSelect) item.stock = stockSelect.value;
@@ -1762,6 +1906,18 @@
             state.items = state.items.filter((x) => x.id !== id);
             saveItems();
             renderCatalog();
+          });
+        });
+
+        grid.querySelectorAll("[data-edit-box-size]").forEach((sel) => {
+          sel.addEventListener("change", () => {
+            const id = sel.getAttribute("data-edit-box-size");
+            const dimsBox = grid.querySelector(`[data-custom-dims-box="${id}"]`);
+            if (dimsBox) {
+              const isCustom = sel.value === "CUSTOM";
+              dimsBox.classList.toggle("hidden", !isCustom);
+              dimsBox.classList.toggle("grid", isCustom);
+            }
           });
         });
       }
@@ -1837,6 +1993,8 @@
           setPlaceholder("newItemImageUrl", bn ? "অথবা ছবির লিংক (URL)..." : "Or Image URL...");
           setText("uploadNewItemFileBtn", bn ? "↑ প্রোডাক্ট ছবি আপলোড" : "↑ Upload Product Image(s)");
           setText("clearNewItemFileBtn", bn ? "ছবি মুছুন" : "Clear Images");
+          setPlaceholder("customCategoryInput", bn ? "নতুন ক্যাটাগরির নাম (যেমন: Glass)..." : "New category name (e.g., Glass)...");
+          setText("confirmCustomCategoryBtn", bn ? "অ্যাড" : "Add");
           if (!newItemUploadedImages.length) {
             setText("newItemFileName", bn ? "কোনো ছবি ফাইল সিলেক্ট করা হয়নি" : "No image file chosen");
           }
@@ -1855,8 +2013,26 @@
           setText(
             "adminCustomEditorHeading",
             bn
-              ? "কাস্টমাইজ স্টিকার, ডেমো নোট ও বাংলা QR তথ্য এডিট (শুধুমাত্র অ্যাডমিন)"
-              : "Edit Customize Sticker Print, Demo Labels & Bangla QR Details (Admin Only)"
+              ? "কাস্টমাইজ স্টিকার ও ডেমো নোট এডিট (শুধুমাত্র অ্যাডমিন)"
+              : "Edit Customize Sticker Print & Demo Labels (Admin Only)"
+          );
+          setText(
+            "adminQrEditorHeading",
+            bn
+              ? "বাংলা QR তথ্য এডিট (শুধুমাত্র অ্যাডমিন)"
+              : "Edit Bangla QR Details (Admin Only)"
+          );
+          setText(
+            "resetCustomTextsBtn",
+            bn ? "সেকশন টেক্সট রিসেট" : "Reset Section Texts"
+          );
+          setText(
+            "saveCustomTextsBtn",
+            bn ? "সেকশন এডিট সেভ করুন" : "Save Section Edits"
+          );
+          setText(
+            "saveQrDetailsBtn",
+            bn ? "QR তথ্য সেভ করুন" : "Save QR Details"
           );
           setText(
             "resetCustomTextsBtn",
@@ -2014,6 +2190,7 @@
           );
           setText("optPayQr", bn ? "বাংলা QR" : "Bangla QR");
           setText("optPayBkash", bn ? "বিকাশ" : "bKash");
+          setText("optPayCash", bn ? "ক্যাশ অন ডেলিভারি" : "Cash on Delivery");
           setPlaceholder("trxIdInput", bn ? "TrxID বা শেষ ৪ ডিজিট..." : "TrxID or last 4 digits...");
           setText(
             "confirmOrderWhatsappBtn",
@@ -2157,6 +2334,16 @@
         modal.classList.remove("flex");
       }
 
+      function syncInlineAdminBoxes() {
+        const showInline = Boolean(state.adminAuthenticated && state.adminOpen);
+        const demoBox = document.getElementById("adminDemoInlineBox");
+        const stickerBox = document.getElementById("adminStickerEditorInlineBox");
+        const qrBox = document.getElementById("adminQrDetailsInlineBox");
+        if (demoBox) demoBox.classList.toggle("hidden", !showInline);
+        if (stickerBox) stickerBox.classList.toggle("hidden", !showInline);
+        if (qrBox) qrBox.classList.toggle("hidden", !showInline);
+      }
+
       function bindEvents() {
         const topSearch = document.getElementById("topSearchInput");
         const clearTopBtn = document.getElementById("clearTopSearchBtn");
@@ -2203,6 +2390,16 @@
           state.adminOpen = !state.adminOpen;
           document.getElementById("adminPanel").classList.toggle("hidden", !state.adminOpen);
           document.getElementById("coverCardUploadBtn").classList.toggle("hidden", !state.adminOpen);
+          syncInlineAdminBoxes();
+          renderCatalog();
+        });
+
+        document.getElementById("adminLogoutBtn").addEventListener("click", () => {
+          state.adminAuthenticated = false;
+          state.adminOpen = false;
+          document.getElementById("adminPanel").classList.add("hidden");
+          document.getElementById("coverCardUploadBtn").classList.add("hidden");
+          syncInlineAdminBoxes();
           renderCatalog();
         });
 
@@ -2233,6 +2430,7 @@
             closeAdminLoginModal();
             document.getElementById("adminPanel").classList.remove("hidden");
             document.getElementById("coverCardUploadBtn").classList.remove("hidden");
+            syncInlineAdminBoxes();
             renderCatalog();
           } else {
             errEl.textContent = bn
@@ -2259,6 +2457,58 @@
           newItemUploadedImages = [];
           newItemFileInput.value = "";
           renderNewItemPreviewStrip();
+        });
+
+        const customCategoryBox = document.getElementById("customCategoryBox");
+        const customCategoryInput = document.getElementById("customCategoryInput");
+        const submitCustomCategory = () => {
+          const msgEl = document.getElementById("adminMsg");
+          const bn = state.lang === "bn";
+          const cleanCat = customCategoryInput.value.trim();
+          if (!cleanCat) {
+            msgEl.textContent = bn ? "ক্যাটাগরির নাম লিখুন।" : "Please enter a category name.";
+            customCategoryInput.focus();
+            return;
+          }
+
+          const allCats = getAllCategories();
+          const existingMatch = allCats.find((c) => c.toLowerCase() === cleanCat.toLowerCase());
+          const targetCat = existingMatch || cleanCat;
+
+          if (!existingMatch) {
+            const currentCustom = loadCustomCategories();
+            currentCustom.push(targetCat);
+            saveCustomCategories(currentCustom);
+          }
+
+          initCategorySelect(targetCat);
+          document.getElementById("newItemCategory").value = targetCat;
+          renderCategoryPills();
+          renderCatalog();
+          customCategoryInput.value = "";
+          customCategoryBox.classList.add("hidden");
+          msgEl.textContent = bn
+            ? `"${targetCat}" ক্যাটাগরি যুক্ত হয়েছে!`
+            : `"${targetCat}" category added!`;
+        };
+
+        document.getElementById("addCustomCategoryBtn").addEventListener("click", () => {
+          customCategoryBox.classList.toggle("hidden");
+          if (!customCategoryBox.classList.contains("hidden")) {
+            customCategoryInput.focus();
+          }
+        });
+
+        document.getElementById("confirmCustomCategoryBtn").addEventListener("click", submitCustomCategory);
+        customCategoryInput.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            submitCustomCategory();
+          }
+        });
+        document.getElementById("cancelCustomCategoryBtn").addEventListener("click", () => {
+          customCategoryInput.value = "";
+          customCategoryBox.classList.add("hidden");
         });
 
         document.getElementById("addItemBtn").addEventListener("click", () => {
@@ -2368,21 +2618,34 @@
         });
 
         document.getElementById("saveCustomTextsBtn").addEventListener("click", () => {
+          const currentEdits = loadCustomEdits();
           const edits = {
+            ...currentEdits,
             customHeading: document.getElementById("editCustomHeadingInput").value.trim(),
             docRuleText: document.getElementById("editDocRuleTextInput").value.trim(),
             demo1Title: document.getElementById("editDemo1TitleInput").value.trim(),
             demo1Note: document.getElementById("editDemo1NoteInput").value.trim(),
             demo2Title: document.getElementById("editDemo2TitleInput").value.trim(),
             demo2Note: document.getElementById("editDemo2NoteInput").value.trim(),
-            demoRuleNote: document.getElementById("editDemoRuleNoteInput").value.trim(),
-            qrBankLabel: document.getElementById("editQrBankLabelInput").value.trim(),
-            qrDetails: document.getElementById("editQrDetailsInput").value.trim()
+            demoRuleNote: document.getElementById("editDemoRuleNoteInput").value.trim()
           };
           saveCustomEdits(edits);
           applyLanguage();
           document.getElementById("customTextsStatusMsg").textContent =
             state.lang === "bn" ? "সেকশন এডিট সেভ হয়েছে!" : "Section edits saved!";
+        });
+
+        document.getElementById("saveQrDetailsBtn").addEventListener("click", () => {
+          const currentEdits = loadCustomEdits();
+          const edits = {
+            ...currentEdits,
+            qrBankLabel: document.getElementById("editQrBankLabelInput").value.trim(),
+            qrDetails: document.getElementById("editQrDetailsInput").value.trim()
+          };
+          saveCustomEdits(edits);
+          applyLanguage();
+          document.getElementById("qrDetailsStatusMsg").textContent =
+            state.lang === "bn" ? "QR তথ্য সেভ হয়েছে!" : "QR details saved!";
         });
 
         document.getElementById("resetCustomTextsBtn").addEventListener("click", () => {
