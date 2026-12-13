@@ -319,6 +319,13 @@
             >
               Reset Default QR
             </button>
+            <button
+              id="exportEmbedMediaBtn"
+              type="button"
+              class="rounded-xl border border-[#15803D] bg-[#DCFCE7] px-3 py-1.5 text-xs font-extrabold text-[#14532D] transition hover:bg-[#16A34A] hover:text-white"
+            >
+              ⬇ Download Site with Media
+            </button>
           </div>
           <p id="mediaUploadStatusMsg" class="mt-2 text-xs font-bold text-[#15803D]"></p>
           <p id="qrStatusMsg" class="mt-1 text-xs font-bold text-[#EA580C]"></p>
@@ -961,6 +968,12 @@
         CUSTOM_EDITS: "rgh_custom_edits_v4"
       };
 
+      const EMBEDDED_MEDIA = {
+        COVER: "",
+        LOGO: "",
+        QR: ""
+      };
+
       const CUSTOM_CATS_KEY = "rgh_custom_categories_v4";
 
       const ADMIN_CREDENTIALS = {
@@ -1555,6 +1568,14 @@
                     class="h-full w-full object-cover"
                     onerror="this.style.display='none'"
                   />
+                  <button
+                    type="button"
+                    data-download-item-img="${item.id}"
+                    data-download-img-src="${imgs[activeIdx]}"
+                    title="${bn ? "ছবিটি ডাউনলোড করুন" : "Download image"}"
+                    aria-label="${bn ? "ছবিটি ডাউনলোড করুন" : "Download image"}"
+                    class="absolute right-1 top-1 z-10 flex h-6 w-6 items-center justify-center rounded-full bg-black/70 text-xs font-black text-white shadow-2xs transition hover:bg-[#F59E0B] hover:text-[#1E1B18]"
+                  >⬇</button>
                   ${
                     imgs.length > 1
                       ? `
@@ -1770,6 +1791,29 @@
             const idx = Number(btn.getAttribute("data-slide-idx") || 0);
             cardSlideIndex[id] = idx;
             renderCatalog();
+          });
+        });
+
+        grid.querySelectorAll("[data-download-item-img]").forEach((btn) => {
+          btn.addEventListener("click", (ev) => {
+            ev.preventDefault();
+            ev.stopPropagation();
+            const id = btn.getAttribute("data-download-item-img");
+            const imgSrc = btn.getAttribute("data-download-img-src");
+            if (!imgSrc) return;
+            const item = state.items.find((x) => String(x.id) === String(id));
+            const cleanBase = ((item && item.title) || "rgh-image")
+              .toLowerCase()
+              .replace(/[^a-z0-9]+/gi, "-")
+              .replace(/^-|-$/g, "") || "rgh-image";
+            const extMatch = /^data:image\/([a-zA-Z0-9+]+);base64,/.exec(imgSrc);
+            const ext = extMatch ? extMatch[1].replace("jpeg", "jpg") : "png";
+            const link = document.createElement("a");
+            link.href = imgSrc;
+            link.download = `${cleanBase}.${ext}`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
           });
         });
 
@@ -2055,13 +2099,9 @@
           setText("footerResetLogoBtn", bn ? "লোগো রিসেট" : "Reset Logo");
           setText("uploadQrBtn", bn ? "↑ বাংলা QR আপলোড" : "↑ Upload Bangla QR");
           setText("resetQrBtn", bn ? "ডিফল্ট QR রিসেট" : "Reset Default QR");
-
-          setText("optStockAll", bn ? "সব স্টক স্ট্যাটাস" : "All Stock Status");
-          setText("optStockIn", bn ? "স্টকে আছে" : "Stock In");
-          setText("optStockOut", bn ? "স্টক আউট" : "Stock Out");
-          setPlaceholder(
-            "catalogFilterInput",
-            bn ? "নাম বা ক্যাটাগরি দিয়ে খুঁজুন..." : "Filter by item name or category..."
+          setText(
+            "exportEmbedMediaBtn",
+            bn ? "⬇ কভার/লোগোসহ ফাইল ডাউনলোড" : "⬇ Download Site with Media"
           );
 
           setText(
@@ -2276,7 +2316,7 @@
 
       function applySavedMedia() {
         try {
-          const coverData = localStorage.getItem(KEYS.COVER);
+          const coverData = localStorage.getItem(KEYS.COVER) || EMBEDDED_MEDIA.COVER;
           if (coverData) {
             const img = document.getElementById("coverImagePreview");
             if (img) {
@@ -2285,7 +2325,7 @@
             }
           }
 
-          const logoData = localStorage.getItem(KEYS.LOGO);
+          const logoData = localStorage.getItem(KEYS.LOGO) || EMBEDDED_MEDIA.LOGO;
           if (logoData) {
             const bImg = document.getElementById("profileBadgeImg");
             const bDef = document.getElementById("profileBadgeDefault");
@@ -2304,7 +2344,7 @@
             if (fTxt) fTxt.classList.add("hidden");
           }
 
-          const qrData = localStorage.getItem(KEYS.QR);
+          const qrData = localStorage.getItem(KEYS.QR) || EMBEDDED_MEDIA.QR;
           if (qrData) {
             const qImg = document.getElementById("uploadedQrImg");
             const qSvg = document.getElementById("defaultQrSvg");
@@ -2796,48 +2836,37 @@
         document.getElementById("resetQrBtn").addEventListener("click", handleQrResetClick);
         document.getElementById("qrCardResetBtn").addEventListener("click", handleQrResetClick);
 
-        const tabQrBtn = document.getElementById("tabBanglaQrBtn");
-        const tabPayBtn = document.getElementById("tabPaymentOptionBtn");
-        const qrView = document.getElementById("banglaQrView");
-        const payView = document.getElementById("paymentOptionView");
-        const paySelect = document.getElementById("paymentMethodSelect");
-
-        const setPaymentMode = (mode) => {
-          const isPay = mode === "pay";
-          qrView.classList.toggle("hidden", isPay);
-          payView.classList.toggle("hidden", !isPay);
-
-          if (isPay) {
-            tabPayBtn.className = "rounded-xl bg-[#F59E0B] px-3 py-2 text-xs font-black text-[#1E1B18] shadow-2xs transition";
-            tabQrBtn.className = "rounded-xl border border-[#F59E0B]/60 bg-white px-3 py-2 text-xs font-black text-[#1E1B18] transition hover:bg-[#FFEDD5]";
-            paySelect.value = "bKash";
-          } else {
-            tabQrBtn.className = "rounded-xl bg-[#F59E0B] px-3 py-2 text-xs font-black text-[#1E1B18] shadow-2xs transition";
-            tabPayBtn.className = "rounded-xl border border-[#F59E0B]/60 bg-white px-3 py-2 text-xs font-black text-[#1E1B18] transition hover:bg-[#FFEDD5]";
-            paySelect.value = "Bangla QR";
-          }
-        };
-
-        tabQrBtn.addEventListener("click", () => setPaymentMode("qr"));
-        tabPayBtn.addEventListener("click", () => setPaymentMode("pay"));
-        paySelect.addEventListener("change", (e) => {
-          setPaymentMode(e.target.value === "bKash" ? "pay" : "qr");
-        });
-
-        document.getElementById("copyPaymentNumBtn").addEventListener("click", () => {
-          const numText = "01344151460";
-          const statusEl = document.getElementById("copyPaymentStatus");
+        document.getElementById("exportEmbedMediaBtn").addEventListener("click", () => {
           const bn = state.lang === "bn";
+          const statusEl = document.getElementById("mediaUploadStatusMsg");
           try {
-            const tempInput = document.createElement("input");
-            tempInput.value = numText;
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            document.execCommand("copy");
-            document.body.removeChild(tempInput);
-            statusEl.textContent = bn ? "✓ নম্বর কপি হয়েছে: 01344151460" : "✓ Copied: 01344151460";
+            const coverVal = (localStorage.getItem(KEYS.COVER) || EMBEDDED_MEDIA.COVER || "").replace(/"/g, '\\"');
+            const logoVal = (localStorage.getItem(KEYS.LOGO) || EMBEDDED_MEDIA.LOGO || "").replace(/"/g, '\\"');
+            const qrVal = (localStorage.getItem(KEYS.QR) || EMBEDDED_MEDIA.QR || "").replace(/"/g, '\\"');
+
+            let htmlSource = document.documentElement.outerHTML;
+            htmlSource = htmlSource.replace(
+              /const EMBEDDED_MEDIA = \{[\s\S]*?\};/,
+              `const EMBEDDED_MEDIA = {\n        COVER: "${coverVal}",\n        LOGO: "${logoVal}",\n        QR: "${qrVal}"\n      };`
+            );
+
+            const blob = new Blob(["<!DOCTYPE html>\n" + htmlSource], { type: "text/html;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "index.html";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            statusEl.textContent = bn
+              ? "✓ কভার, লোগো ও QR সহ index.html ডাউনলোড হয়েছে—এটি GitHub-এ আপলোড করলে সবাই দেখতে পাবে!"
+              : "✓ Downloaded index.html with embedded media—upload it to GitHub so everyone sees it!";
           } catch (err) {
-            statusEl.textContent = bn ? "নম্বর: 01344151460" : "Number: 01344151460";
+            statusEl.textContent = bn
+              ? "⚠ ফাইল ডাউনলোড করতে সমস্যা হয়েছে।"
+              : "⚠ Could not export HTML file.";
           }
         });
 
