@@ -274,7 +274,30 @@
         </div>
 
         <!-- Store Media & QR Upload Controls -->
-        <div id="adminMediaControlsBox" class="mt-4 rounded-2xl border border-[#F59E0B]/50 bg-[#FFFDF9] p-3.5">
+        <div id="adminMediaControlsBox" class="mt-4 rounded-2xl border border-[#F59E0B]/50 bg-[#FFFDF9] p-3.5 space-y-3">
+          <div class="rounded-xl border border-[#F59E0B]/50 bg-[#FFF8F1] p-3">
+            <p class="text-xs font-black text-[#1E1B18]">Auto Public Cloud Upload (ImgBB API Key — One-Time Setup)</p>
+            <p class="mt-0.5 text-[11px] text-[#5E554B]">
+              Once saved, selecting Cover, Logo, QR, Demo, or Product images uploads them automatically to a public URL so visitors on any device/browser see them without manual GitHub re-uploads.
+            </p>
+            <div class="mt-2 flex flex-wrap items-center gap-2">
+              <input
+                id="imgbbApiKeyInput"
+                type="text"
+                placeholder="Paste free ImgBB API Key here..."
+                class="min-w-0 flex-1 rounded-xl border border-[#F59E0B]/70 bg-white px-3 py-1.5 text-xs font-medium text-[#1E1B18] placeholder-[#9A8F82] focus:border-[#F59E0B] focus:outline-none"
+              />
+              <button
+                id="saveImgbbApiKeyBtn"
+                type="button"
+                class="rounded-xl bg-[#F59E0B] px-3.5 py-1.5 text-xs font-black text-[#1E1B18] transition hover:bg-[#EA580C] hover:text-white"
+              >
+                Save Key
+              </button>
+            </div>
+            <p id="imgbbKeyStatusMsg" class="mt-1.5 text-xs font-bold text-[#15803D]"></p>
+          </div>
+
           <p id="adminMediaHeading" class="text-xs font-black text-[#1E1B18]">Store Media &amp; QR Uploads (Admin Only)</p>
           <div class="mt-2.5 flex flex-wrap gap-2">
             <button
@@ -965,7 +988,8 @@
         LOGO: "rgh_logo_v4",
         QR: "rgh_qr_v4",
         DEMOS: "rgh_demos_v4",
-        CUSTOM_EDITS: "rgh_custom_edits_v4"
+        CUSTOM_EDITS: "rgh_custom_edits_v4",
+        IMGBB_KEY: "rgh_imgbb_api_key_v4"
       };
 
       const EMBEDDED_MEDIA = {
@@ -1645,88 +1669,89 @@
 
             const adminControls = state.adminAuthenticated && state.adminOpen
               ? `
-                <p class="text-[11px] font-extrabold text-[#1E1B18]">${bn ? "নাম, বিবরণ, মাপের ব্যাজ ও বক্সের সাইজ, গ্যালারি ছবি, ক্যাটাগরি ও দাম এডিট করুন:" : "Edit Title, Description, Size Badge & Box Size, Gallery Images, Category & Price:"}</p>
-                <input type="text" value="${item.title}" data-edit-title="${item.id}" class="w-full rounded-xl border border-[#F59E0B]/70 bg-white px-3 py-1.5 text-xs font-medium text-[#1E1B18]" />
-                <input type="text" value="${item.desc || ""}" placeholder="${bn ? "প্রোডাক্ট বিবরণ..." : "Product description..."}" data-edit-desc="${item.id}" class="w-full rounded-xl border border-[#F59E0B]/70 bg-white px-3 py-1.5 text-xs font-medium text-[#1E1B18]" />
-                <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                  <input type="text" value="${item.sizeBadge || ""}" placeholder="${bn ? "মাপের ব্যাজ (যেমন: 8″ × 5″ বা 16 Inch)..." : "Size badge (e.g., 8″ × 5″ or 16 Inch)..."}" data-edit-size-badge="${item.id}" class="w-full rounded-xl border border-[#F59E0B]/70 bg-white px-3 py-1.5 text-xs font-medium text-[#1E1B18]" />
-                  <select data-edit-box-size="${item.id}" class="w-full rounded-xl border border-[#F59E0B]/70 bg-white px-3 py-1.5 text-xs font-bold text-[#1E1B18]">
-                    <option value="AUTO" ${customBoxSize === "AUTO" ? "selected" : ""}>${bn ? "বক্স সাইজ: অটো" : "Box Size: Auto"}</option>
-                    <option value="STICKER" ${customBoxSize === "STICKER" ? "selected" : ""}>${bn ? "বক্স সাইজ: স্টিকার (৫:৮)" : "Box Size: Sticker (5:8)"}</option>
-                    <option value="LAPTOP" ${customBoxSize === "LAPTOP" ? "selected" : ""}>${bn ? "বক্স সাইজ: ল্যাপটপ (১৭.৫×১২.৫)" : "Box Size: Laptop (17.5×12.5)"}</option>
-                    <option value="SQUARE" ${customBoxSize === "SQUARE" ? "selected" : ""}>${bn ? "বক্স সাইজ: স্কয়ার (১:১)" : "Box Size: Square (1:1)"}</option>
-                    <option value="COMPACT" ${customBoxSize === "COMPACT" ? "selected" : ""}>${bn ? "বক্স সাইজ: ছোট বক্স" : "Box Size: Compact"}</option>
-                    <option value="CUSTOM" ${customBoxSize === "CUSTOM" ? "selected" : ""}>${bn ? "বক্স সাইজ: নিজের মাপ (Custom)" : "Box Size: Custom (Own Size)"}</option>
-                  </select>
-                </div>
-                <div data-custom-dims-box="${item.id}" class="${customBoxSize === "CUSTOM" ? "grid" : "hidden"} grid-cols-2 gap-2 rounded-xl border border-[#F59E0B]/50 bg-[#FFF8F1] p-2">
-                  <input
-                    type="text"
-                    value="${item.boxWidth || ""}"
-                    placeholder="${bn ? "প্রস্থ (যেমন: 8in বা 180px)..." : "Width (e.g., 8in or 180px)..."}"
-                    data-edit-box-width="${item.id}"
-                    class="w-full rounded-lg border border-[#F59E0B]/70 bg-white px-2.5 py-1.5 text-xs font-medium text-[#1E1B18]"
-                  />
-                  <input
-                    type="text"
-                    value="${item.boxHeight || ""}"
-                    placeholder="${bn ? "উচ্চতা (যেমন: 5in বা 120px)..." : "Height (e.g., 5in or 120px)..."}"
-                    data-edit-box-height="${item.id}"
-                    class="w-full rounded-lg border border-[#F59E0B]/70 bg-white px-2.5 py-1.5 text-xs font-medium text-[#1E1B18]"
-                  />
-                </div>
-                <div class="space-y-2 rounded-xl border border-[#F59E0B]/50 bg-[#FFF8F1] p-2">
-                  <div class="flex flex-wrap items-center gap-2">
-                    <button type="button" data-upload-item-img="${item.id}" class="rounded-lg border border-[#F59E0B] bg-[#FFEDD5] px-2.5 py-1 text-[11px] font-extrabold text-black hover:bg-[#F59E0B]">${bn ? "+ একাধিক ছবি যুক্ত করুন" : "+ Add Image(s)"}</button>
-                    <button type="button" data-add-url-img="${item.id}" class="rounded-lg border border-[#F59E0B]/70 bg-white px-2.5 py-1 text-[11px] font-bold text-[#1E1B18] hover:bg-[#FFEDD5]">${bn ? "+ URL ছবি" : "+ Add URL"}</button>
-                    ${imgs.length ? `<button type="button" data-clear-item-img="${item.id}" class="rounded-lg border border-[#F59E0B]/60 bg-white px-2.5 py-1 text-[11px] font-bold text-[#9A3412] hover:bg-[#FFEDD5]">${bn ? "সব ছবি মুছুন" : "Clear All"}</button>` : ""}
-                    <input type="file" accept="image/*" multiple data-item-file-input="${item.id}" class="hidden" />
+                <div class="mt-3 space-y-2 rounded-2xl border border-[#F59E0B]/50 bg-[#FAF8F5] p-3">
+                  <p class="text-[11px] font-extrabold text-[#1E1B18]">${bn ? "নাম, বিবরণ, মাপের ব্যাজ ও বক্সের সাইজ, গ্যালারি ছবি, ক্যাটাগরি ও দাম এডিট করুন:" : "Edit Title, Description, Size Badge & Box Size, Gallery Images, Category & Price:"}</p>
+                  <input type="text" value="${item.title}" data-edit-title="${item.id}" class="w-full rounded-xl border border-[#F59E0B]/70 bg-white px-3 py-1.5 text-xs font-medium text-[#1E1B18]" />
+                  <input type="text" value="${item.desc || ""}" placeholder="${bn ? "প্রোডাক্ট বিবরণ..." : "Product description..."}" data-edit-desc="${item.id}" class="w-full rounded-xl border border-[#F59E0B]/70 bg-white px-3 py-1.5 text-xs font-medium text-[#1E1B18]" />
+                  <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                    <input type="text" value="${item.sizeBadge || ""}" placeholder="${bn ? "মাপের ব্যাজ (যেমন: 8″ × 5″ বা 16 Inch)..." : "Size badge (e.g., 8″ × 5″ or 16 Inch)..."}" data-edit-size-badge="${item.id}" class="w-full rounded-xl border border-[#F59E0B]/70 bg-white px-3 py-1.5 text-xs font-medium text-[#1E1B18]" />
+                    <select data-edit-box-size="${item.id}" class="w-full rounded-xl border border-[#F59E0B]/70 bg-white px-3 py-1.5 text-xs font-bold text-[#1E1B18]">
+                      <option value="AUTO" ${customBoxSize === "AUTO" ? "selected" : ""}>${bn ? "বক্স সাইজ: অটো" : "Box Size: Auto"}</option>
+                      <option value="STICKER" ${customBoxSize === "STICKER" ? "selected" : ""}>${bn ? "বক্স সাইজ: স্টিকার (৫:৮)" : "Box Size: Sticker (5:8)"}</option>
+                      <option value="LAPTOP" ${customBoxSize === "LAPTOP" ? "selected" : ""}>${bn ? "বক্স সাইজ: ল্যাপটপ (১৭.৫×১২.৫)" : "Box Size: Laptop (17.5×12.5)"}</option>
+                      <option value="SQUARE" ${customBoxSize === "SQUARE" ? "selected" : ""}>${bn ? "বক্স সাইজ: স্কয়ার (১:১)" : "Box Size: Square (1:1)"}</option>
+                      <option value="COMPACT" ${customBoxSize === "COMPACT" ? "selected" : ""}>${bn ? "বক্স সাইজ: ছোট বক্স" : "Box Size: Compact"}</option>
+                      <option value="CUSTOM" ${customBoxSize === "CUSTOM" ? "selected" : ""}>${bn ? "বক্স সাইজ: নিজের মাপ (Custom)" : "Box Size: Custom (Own Size)"}</option>
+                    </select>
                   </div>
-                  <input type="text" placeholder="${bn ? "ছবির লিংক (URL) লিখে + URL ছবি চাপুন..." : "Image URL then click + Add URL..."}" data-item-url-input="${item.id}" class="w-full rounded-lg border border-[#F59E0B]/60 bg-white px-2.5 py-1 text-[11px] font-medium text-[#1E1B18]" />
-                  ${
-                    imgs.length
-                      ? `
-                        <div class="flex flex-wrap gap-2">
-                          ${imgs
-                            .map(
-                              (src, idx) => `
-                            <div class="group relative h-12 w-12 overflow-hidden rounded-lg border border-[#F59E0B]">
-                              <img src="${src}" alt="Gallery ${idx + 1}" class="h-full w-full object-cover" />
-                              <button
-                                type="button"
-                                data-remove-single-img="${item.id}"
-                                data-img-idx="${idx}"
-                                title="${bn ? "এই ছবিটি সরান" : "Remove image"}"
-                                class="absolute right-0.5 top-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-black/75 text-[10px] font-black text-white hover:bg-[#DC2626]"
-                              >✕</button>
-                            </div>
-                          `
-                            )
-                            .join("")}
-                        </div>
-                      `
-                      : ""
-                  }
+                  <div data-custom-dims-box="${item.id}" class="${customBoxSize === "CUSTOM" ? "grid" : "hidden"} grid-cols-2 gap-2 rounded-xl border border-[#F59E0B]/50 bg-[#FFF8F1] p-2">
+                    <input
+                      type="text"
+                      value="${item.boxWidth || ""}"
+                      placeholder="${bn ? "প্রস্থ (যেমন: 8in বা 180px)..." : "Width (e.g., 8in or 180px)..."}"
+                      data-edit-box-width="${item.id}"
+                      class="w-full rounded-lg border border-[#F59E0B]/70 bg-white px-2.5 py-1.5 text-xs font-medium text-[#1E1B18]"
+                    />
+                    <input
+                      type="text"
+                      value="${item.boxHeight || ""}"
+                      placeholder="${bn ? "উচ্চতা (যেমন: 5in বা 120px)..." : "Height (e.g., 5in or 120px)..."}"
+                      data-edit-box-height="${item.id}"
+                      class="w-full rounded-lg border border-[#F59E0B]/70 bg-white px-2.5 py-1.5 text-xs font-medium text-[#1E1B18]"
+                    />
+                  </div>
+                  <div class="space-y-2 rounded-xl border border-[#F59E0B]/50 bg-[#FFF8F1] p-2">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <button type="button" data-upload-item-img="${item.id}" class="rounded-lg border border-[#F59E0B] bg-[#FFEDD5] px-2.5 py-1 text-[11px] font-extrabold text-black hover:bg-[#F59E0B]">${bn ? "+ একাধিক ছবি যুক্ত করুন" : "+ Add Image(s)"}</button>
+                      <button type="button" data-add-url-img="${item.id}" class="rounded-lg border border-[#F59E0B]/70 bg-white px-2.5 py-1 text-[11px] font-bold text-[#1E1B18] hover:bg-[#FFEDD5]">${bn ? "+ URL ছবি" : "+ Add URL"}</button>
+                      ${imgs.length ? `<button type="button" data-clear-item-img="${item.id}" class="rounded-lg border border-[#F59E0B]/60 bg-white px-2.5 py-1 text-[11px] font-bold text-[#9A3412] hover:bg-[#FFEDD5]">${bn ? "সব ছবি মুছুন" : "Clear All"}</button>` : ""}
+                      <input type="file" accept="image/*" multiple data-item-file-input="${item.id}" class="hidden" />
+                    </div>
+                    <input type="text" placeholder="${bn ? "ছবির লিংক (URL) লিখে + URL ছবি চাপুন..." : "Image URL then click + Add URL..."}" data-item-url-input="${item.id}" class="w-full rounded-lg border border-[#F59E0B]/60 bg-white px-2.5 py-1 text-[11px] font-medium text-[#1E1B18]" />
+                    ${
+                      imgs.length
+                        ? `
+                          <div class="flex flex-wrap gap-2">
+                            ${imgs
+                              .map(
+                                (src, idx) => `
+                              <div class="group relative h-12 w-12 overflow-hidden rounded-lg border border-[#F59E0B]">
+                                <img src="${src}" alt="Gallery ${idx + 1}" class="h-full w-full object-cover" />
+                                <button
+                                  type="button"
+                                  data-remove-single-img="${item.id}"
+                                  data-img-idx="${idx}"
+                                  title="${bn ? "এই ছবিটি সরান" : "Remove image"}"
+                                  class="absolute right-0.5 top-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-black/75 text-[10px] font-black text-white hover:bg-[#DC2626]"
+                                >✕</button>
+                              </div>
+                            `
+                              )
+                              .join("")}
+                          </div>
+                        `
+                        : ""
+                    }
+                  </div>
+                  <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                    <select data-edit-cat="${item.id}" class="rounded-xl border border-[#F59E0B]/70 bg-white px-2.5 py-1.5 text-xs font-bold text-[#1E1B18]">
+                      ${getAllCategories().filter((c) => c !== "ALL")
+                        .map((c) => `<option value="${c}" ${item.category === c ? "selected" : ""}>${getLocalizedCategory(c)}</option>`)
+                        .join("")}
+                    </select>
+                    <input type="number" value="${item.price}" data-edit-price="${item.id}" class="rounded-xl border border-[#F59E0B]/70 bg-white px-2.5 py-1.5 text-xs font-bold text-[#1E1B18]" />
+                  </div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <select data-edit-stock="${item.id}" class="rounded-xl border border-[#F59E0B]/70 bg-white px-2.5 py-1.5 text-xs font-bold text-[#1E1B18]">
+                      <option value="Stock In" ${item.stock === "Stock In" ? "selected" : ""}>${bn ? "স্টকে আছে" : "Stock In"}</option>
+                      <option value="Stock Out" ${item.stock === "Stock Out" ? "selected" : ""}>${bn ? "স্টক আউট" : "Stock Out"}</option>
+                    </select>
+                    <button type="button" data-save-item="${item.id}" class="relative z-10 cursor-pointer rounded-xl bg-[#F59E0B] px-3.5 py-1.5 text-xs font-extrabold text-[#1E1B18] shadow-2xs hover:bg-[#EA580C] hover:text-white">${bn ? "সেভ" : "Save"}</button>
+                    <button type="button" data-del-item="${item.id}" class="relative z-10 cursor-pointer rounded-xl border border-[#F59E0B] bg-[#FFEDD5] px-3 py-1.5 text-xs font-bold text-[#EA580C] hover:bg-[#FEE2E2]">${bn ? "ডিলিট" : "Delete"}</button>
+                    <span data-save-status="${item.id}" class="text-[11px] font-bold text-[#15803D]"></span>
+                  </div>
                 </div>
-                <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                  <select data-edit-cat="${item.id}" class="rounded-xl border border-[#F59E0B]/70 bg-white px-2.5 py-1.5 text-xs font-bold text-[#1E1B18]">
-                    ${getAllCategories().filter((c) => c !== "ALL")
-                      .map((c) => `<option value="${c}" ${item.category === c ? "selected" : ""}>${getLocalizedCategory(c)}</option>`)
-                      .join("")}
-                  </select>
-                  <input type="number" value="${item.price}" data-edit-price="${item.id}" class="rounded-xl border border-[#F59E0B]/70 bg-white px-2.5 py-1.5 text-xs font-bold text-[#1E1B18]" />
-                </div>
-                <div class="flex flex-wrap items-center gap-2">
-                  <select data-edit-stock="${item.id}" class="rounded-xl border border-[#F59E0B]/70 bg-white px-2.5 py-1.5 text-xs font-bold text-[#1E1B18]">
-                    <option value="Stock In" ${item.stock === "Stock In" ? "selected" : ""}>${bn ? "স্টকে আছে" : "Stock In"}</option>
-                    <option value="Stock Out" ${item.stock === "Stock Out" ? "selected" : ""}>${bn ? "স্টক আউট" : "Stock Out"}</option>
-                  </select>
-                  <button type="button" data-save-item="${item.id}" class="relative z-10 cursor-pointer rounded-xl bg-[#F59E0B] px-3.5 py-1.5 text-xs font-extrabold text-[#1E1B18] shadow-2xs hover:bg-[#EA580C] hover:text-white">${bn ? "সেভ" : "Save"}</button>
-                  <button type="button" data-del-item="${item.id}" class="relative z-10 cursor-pointer rounded-xl border border-[#F59E0B] bg-[#FFEDD5] px-3 py-1.5 text-xs font-bold text-[#EA580C] hover:bg-[#FEE2E2]">${bn ? "ডিলিট" : "Delete"}</button>
-                  <span data-save-status="${item.id}" class="text-[11px] font-bold text-[#15803D]"></span>
-                </div>
-              </div>
-            `
+              `
               : "";
 
             return `
@@ -2078,14 +2103,6 @@
             "saveQrDetailsBtn",
             bn ? "QR তথ্য সেভ করুন" : "Save QR Details"
           );
-          setText(
-            "resetCustomTextsBtn",
-            bn ? "সেকশন টেক্সট রিসেট" : "Reset Section Texts"
-          );
-          setText(
-            "saveCustomTextsBtn",
-            bn ? "সেকশন এডিট সেভ করুন" : "Save Section Edits"
-          );
 
           setText(
             "adminMediaHeading",
@@ -2253,6 +2270,64 @@
         }
       }
 
+      function getImgbbKey() {
+        try {
+          return (localStorage.getItem(KEYS.IMGBB_KEY) || "").trim();
+        } catch (e) {
+          return "";
+        }
+      }
+
+      function setImgbbKey(keyVal) {
+        try {
+          if (keyVal) {
+            localStorage.setItem(KEYS.IMGBB_KEY, keyVal.trim());
+          } else {
+            localStorage.removeItem(KEYS.IMGBB_KEY);
+          }
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function uploadToImgbbIfConfigured(dataUrl, onDone) {
+        const apiKey = getImgbbKey();
+        if (!apiKey || !dataUrl || !String(dataUrl).startsWith("data:image")) {
+          onDone(dataUrl, false, "");
+          return;
+        }
+        try {
+          const base64Part = String(dataUrl).split(",")[1] || "";
+          if (!base64Part) {
+            onDone(dataUrl, false, "");
+            return;
+          }
+          const formData = new FormData();
+          formData.append("image", base64Part);
+
+          fetch(`https://api.imgbb.com/1/upload?key=${encodeURIComponent(apiKey)}`, {
+            method: "POST",
+            body: formData
+          })
+            .then((res) => res.json())
+            .then((json) => {
+              if (json && json.success && json.data && (json.data.display_url || json.data.url)) {
+                const publicUrl = json.data.display_url || json.data.url;
+                onDone(publicUrl, true, "");
+              } else {
+                const errMsg = (json && json.error && json.error.message) || "Cloud upload failed";
+                onDone(dataUrl, false, errMsg);
+              }
+            })
+            .catch(() => {
+              onDone(dataUrl, false, "Network error during cloud upload");
+            });
+        } catch (e) {
+          onDone(dataUrl, false, "Upload error");
+        }
+      }
+
       function readImageFile(file, cb) {
         if (!file) return;
         const reader = new FileReader();
@@ -2294,23 +2369,22 @@
         const results = [];
         let done = 0;
         list.forEach((file) => {
-          const reader = new FileReader();
-          reader.onload = function (ev) {
-            if (ev && ev.target && ev.target.result) {
-              results.push(ev.target.result);
+          readImageFile(file, (processedUrl) => {
+            if (processedUrl) {
+              uploadToImgbbIfConfigured(processedUrl, (finalUrl) => {
+                results.push(finalUrl || processedUrl);
+                done += 1;
+                if (done === list.length) {
+                  cb(results);
+                }
+              });
+            } else {
+              done += 1;
+              if (done === list.length) {
+                cb(results);
+              }
             }
-            done += 1;
-            if (done === list.length) {
-              cb(results);
-            }
-          };
-          reader.onerror = function () {
-            done += 1;
-            if (done === list.length) {
-              cb(results);
-            }
-          };
-          reader.readAsDataURL(file);
+          });
         });
       }
 
@@ -2440,14 +2514,6 @@
           document.getElementById("adminPanel").classList.add("hidden");
           document.getElementById("coverCardUploadBtn").classList.add("hidden");
           syncInlineAdminBoxes();
-          renderCatalog();
-        });
-
-        document.getElementById("adminLogoutBtn").addEventListener("click", () => {
-          state.adminAuthenticated = false;
-          state.adminOpen = false;
-          document.getElementById("adminPanel").classList.add("hidden");
-          document.getElementById("coverCardUploadBtn").classList.add("hidden");
           renderCatalog();
         });
 
@@ -2618,12 +2684,19 @@
         document.getElementById("uploadDemo1Btn").addEventListener("click", () => demo1Input.click());
         demo1Input.addEventListener("change", (e) => {
           readImageFile(e.target.files[0], (dataUrl) => {
-            const demos = loadDemos();
-            demos.demo1 = dataUrl;
-            saveDemos(demos);
-            applyDemoImages();
-            demoStatusEl.textContent =
-              state.lang === "bn" ? "ডেমো ১ ছবি আপডেট হয়েছে!" : "Demo 1 image updated!";
+            const bn = state.lang === "bn";
+            demoStatusEl.textContent = bn ? "ডেমো ১ আপলোড হচ্ছে..." : "Uploading Demo 1...";
+            uploadToImgbbIfConfigured(dataUrl, (finalUrl, uploadedCloud, errReason) => {
+              const demos = loadDemos();
+              demos.demo1 = finalUrl;
+              saveDemos(demos);
+              applyDemoImages();
+              demoStatusEl.textContent = uploadedCloud
+                ? (bn ? "✓ ডেমো ১ পাবলিক ক্লাউড লিংকে সেভ হয়েছে!" : "✓ Demo 1 saved to public cloud URL!")
+                : (bn
+                    ? `ডেমো ১ লোকালি আপডেট হয়েছে${errReason ? ` (${errReason})` : ""}।`
+                    : `Demo 1 updated locally${errReason ? ` (${errReason})` : ""}.`);
+            });
           });
         });
 
@@ -2639,12 +2712,19 @@
         document.getElementById("uploadDemo2Btn").addEventListener("click", () => demo2Input.click());
         demo2Input.addEventListener("change", (e) => {
           readImageFile(e.target.files[0], (dataUrl) => {
-            const demos = loadDemos();
-            demos.demo2 = dataUrl;
-            saveDemos(demos);
-            applyDemoImages();
-            demoStatusEl.textContent =
-              state.lang === "bn" ? "ডেমো ২ ছবি আপডেট হয়েছে!" : "Demo 2 image updated!";
+            const bn = state.lang === "bn";
+            demoStatusEl.textContent = bn ? "ডেমো ২ আপলোড হচ্ছে..." : "Uploading Demo 2...";
+            uploadToImgbbIfConfigured(dataUrl, (finalUrl, uploadedCloud, errReason) => {
+              const demos = loadDemos();
+              demos.demo2 = finalUrl;
+              saveDemos(demos);
+              applyDemoImages();
+              demoStatusEl.textContent = uploadedCloud
+                ? (bn ? "✓ ডেমো ২ পাবলিক ক্লাউড লিংকে সেভ হয়েছে!" : "✓ Demo 2 saved to public cloud URL!")
+                : (bn
+                    ? `ডেমো ২ লোকালি আপডেট হয়েছে${errReason ? ` (${errReason})` : ""}।`
+                    : `Demo 2 updated locally${errReason ? ` (${errReason})` : ""}.`);
+            });
           });
         });
 
@@ -2699,6 +2779,30 @@
 
         const coverInput = document.getElementById("coverFileInput");
         const mediaStatusEl = document.getElementById("mediaUploadStatusMsg");
+        const imgbbKeyInput = document.getElementById("imgbbApiKeyInput");
+        const imgbbKeyStatus = document.getElementById("imgbbKeyStatusMsg");
+
+        if (imgbbKeyInput) {
+          imgbbKeyInput.value = getImgbbKey();
+        }
+        if (imgbbKeyStatus && getImgbbKey()) {
+          imgbbKeyStatus.textContent =
+            state.lang === "bn"
+              ? "✓ ImgBB API Key সক্রিয় আছে—নতুন ছবি অটো পাবলিক লিংকে আপলোড হবে।"
+              : "✓ ImgBB API Key active—new uploads will auto-generate public URLs.";
+        }
+
+        document.getElementById("saveImgbbApiKeyBtn").addEventListener("click", () => {
+          const val = imgbbKeyInput ? imgbbKeyInput.value.trim() : "";
+          setImgbbKey(val);
+          const bn = state.lang === "bn";
+          imgbbKeyStatus.textContent = val
+            ? (bn
+                ? "✓ API Key সেভ হয়েছে! এখন ছবি সিলেক্ট করলেই অটো ক্লাউডে আপলোড হবে।"
+                : "✓ API Key saved! Selecting images will now auto-upload to cloud.")
+            : (bn ? "API Key মুছে ফেলা হয়েছে।" : "API Key cleared.");
+        });
+
         const triggerCoverUpload = () => {
           coverInput.value = "";
           if (typeof coverInput.showPicker === "function") {
@@ -2714,15 +2818,27 @@
         coverInput.addEventListener("change", (e) => {
           const selectedFile = e.target.files && e.target.files[0];
           if (!selectedFile) return;
+          const bn = state.lang === "bn";
+          mediaStatusEl.textContent = bn ? "কভার ছবি আপলোড হচ্ছে..." : "Uploading cover photo...";
           readImageFile(selectedFile, (dataUrl) => {
-            const saved = persistMediaKey(KEYS.COVER, dataUrl);
-            const img = document.getElementById("coverImagePreview");
-            img.src = dataUrl;
-            img.classList.remove("hidden");
-            coverInput.value = "";
-            mediaStatusEl.textContent = saved
-              ? (state.lang === "bn" ? "✓ কভার ছবি সেভ হয়েছে!" : "✓ Cover photo saved!")
-              : (state.lang === "bn" ? "⚠ ছবির সাইজ বড় হওয়ায় স্থায়ী সেভ হতে সমস্যা হতে পারে।" : "⚠ Image size is large for browser storage.");
+            uploadToImgbbIfConfigured(dataUrl, (finalUrl, uploadedCloud, errReason) => {
+              const saved = persistMediaKey(KEYS.COVER, finalUrl);
+              const img = document.getElementById("coverImagePreview");
+              img.src = finalUrl;
+              img.classList.remove("hidden");
+              coverInput.value = "";
+              if (uploadedCloud) {
+                mediaStatusEl.textContent = bn
+                  ? "✓ কভার ছবি পাবলিক ক্লাউড লিংকে সেভ হয়েছে—সব ডিভাইসে দেখা যাবে!"
+                  : "✓ Cover saved to public cloud URL—visible across all devices!";
+              } else {
+                mediaStatusEl.textContent = saved
+                  ? (bn
+                      ? `✓ কভার ছবি লোকালি সেভ হয়েছে${errReason ? ` (${errReason})` : ""}।`
+                      : `✓ Cover photo saved locally${errReason ? ` (${errReason})` : ""}.`)
+                  : (bn ? "⚠ ছবির সাইজ বড় হওয়ায় স্থায়ী সেভ হতে সমস্যা হতে পারে।" : "⚠ Image size is large for browser storage.");
+              }
+            });
           });
         });
 
@@ -2751,23 +2867,35 @@
         logoInput.addEventListener("change", (e) => {
           const selectedFile = e.target.files && e.target.files[0];
           if (!selectedFile) return;
+          const bn = state.lang === "bn";
+          mediaStatusEl.textContent = bn ? "লোগো আপলোড হচ্ছে..." : "Uploading logo...";
           readImageFile(selectedFile, (dataUrl) => {
-            const saved = persistMediaKey(KEYS.LOGO, dataUrl);
-            const bImg = document.getElementById("profileBadgeImg");
-            const bDef = document.getElementById("profileBadgeDefault");
-            bImg.src = dataUrl;
-            bImg.classList.remove("hidden");
-            bDef.classList.add("hidden");
+            uploadToImgbbIfConfigured(dataUrl, (finalUrl, uploadedCloud, errReason) => {
+              const saved = persistMediaKey(KEYS.LOGO, finalUrl);
+              const bImg = document.getElementById("profileBadgeImg");
+              const bDef = document.getElementById("profileBadgeDefault");
+              bImg.src = finalUrl;
+              bImg.classList.remove("hidden");
+              bDef.classList.add("hidden");
 
-            const fImg = document.getElementById("footerLogoImg");
-            const fTxt = document.getElementById("footerLogoText");
-            fImg.src = dataUrl;
-            fImg.classList.remove("hidden");
-            fTxt.classList.add("hidden");
-            logoInput.value = "";
-            mediaStatusEl.textContent = saved
-              ? (state.lang === "bn" ? "✓ লোগো (উপর ও ফুটার) সেভ হয়েছে!" : "✓ Logo saved for header & footer!")
-              : (state.lang === "bn" ? "⚠ ছবির সাইজ বড় হওয়ায় স্থায়ী সেভ হতে সমস্যা হতে পারে।" : "⚠ Image size is large for browser storage.");
+              const fImg = document.getElementById("footerLogoImg");
+              const fTxt = document.getElementById("footerLogoText");
+              fImg.src = finalUrl;
+              fImg.classList.remove("hidden");
+              fTxt.classList.add("hidden");
+              logoInput.value = "";
+              if (uploadedCloud) {
+                mediaStatusEl.textContent = bn
+                  ? "✓ লোগো পাবলিক ক্লাউড লিংকে সেভ হয়েছে—সব ডিভাইসে দেখা যাবে!"
+                  : "✓ Logo saved to public cloud URL—visible across all devices!";
+              } else {
+                mediaStatusEl.textContent = saved
+                  ? (bn
+                      ? `✓ লোগো লোকালি সেভ হয়েছে${errReason ? ` (${errReason})` : ""}।`
+                      : `✓ Logo saved locally${errReason ? ` (${errReason})` : ""}.`)
+                  : (bn ? "⚠ ছবির সাইজ বড় হওয়ায় স্থায়ী সেভ হতে সমস্যা হতে পারে।" : "⚠ Image size is large for browser storage.");
+              }
+            });
           });
         });
 
@@ -2818,18 +2946,25 @@
         qrInput.addEventListener("change", (e) => {
           const selectedQr = e.target.files && e.target.files[0];
           if (!selectedQr) return;
+          const bn = state.lang === "bn";
+          document.getElementById("qrStatusMsg").textContent = bn ? "বাংলা QR আপলোড হচ্ছে..." : "Uploading Bangla QR...";
           readImageFile(selectedQr, (dataUrl) => {
-            try {
-              localStorage.setItem(KEYS.QR, dataUrl);
-            } catch (err) {}
-            const qImg = document.getElementById("uploadedQrImg");
-            const qSvg = document.getElementById("defaultQrSvg");
-            qImg.src = dataUrl;
-            qImg.classList.remove("hidden");
-            qSvg.classList.add("hidden");
-            qrInput.value = "";
-            document.getElementById("qrStatusMsg").textContent =
-              state.lang === "bn" ? "নতুন বাংলা QR আপলোড হয়েছে!" : "New Bangla QR uploaded!";
+            uploadToImgbbIfConfigured(dataUrl, (finalUrl, uploadedCloud, errReason) => {
+              try {
+                localStorage.setItem(KEYS.QR, finalUrl);
+              } catch (err) {}
+              const qImg = document.getElementById("uploadedQrImg");
+              const qSvg = document.getElementById("defaultQrSvg");
+              qImg.src = finalUrl;
+              qImg.classList.remove("hidden");
+              qSvg.classList.add("hidden");
+              qrInput.value = "";
+              document.getElementById("qrStatusMsg").textContent = uploadedCloud
+                ? (bn ? "✓ নতুন বাংলা QR পাবলিক ক্লাউড লিংকে সেভ হয়েছে!" : "✓ New Bangla QR saved to public cloud URL!")
+                : (bn
+                    ? `নতুন বাংলা QR আপলোড হয়েছে${errReason ? ` (${errReason})` : ""}।`
+                    : `New Bangla QR uploaded${errReason ? ` (${errReason})` : ""}.`);
+            });
           });
         });
 
